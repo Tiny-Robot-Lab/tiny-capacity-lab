@@ -400,3 +400,330 @@ New detailed observations after the v1 archive boundary are recorded here.
 - **Contract separation**: Capacity Observation v1 (`docs/contracts/CAPACITY-OBSERVATION-v1.md`) is a formal software data contract and remains completely separate from this research notebook.
 - **Conflict resolution**: If any statement or summary in v2 appears to conflict with raw historical checkpoints, inspect v1 before altering any conclusion.
 - **No historical rewriting**: Historical observations and raw provider metrics must never be rewritten or retroactively adjusted.
+
+### Multi-agent collaboration sprint and provider-capacity observation
+
+Period:
+- 2026-11-24 through 2026-11-28
+
+Projects:
+- Tiny Agent Lab
+- Tiny Capacity Lab observational evidence
+
+Primary engineering objective:
+- Complete and validate the bounded multi-child collaboration lifecycle for
+  Tiny Agent Lab v0.6.0.
+- Exercise the assembled system rather than relying only on focused contracts,
+  in-memory tests, Redis/Lua tests, CI, and architecture review.
+
+#### Delivered collaboration work
+
+Issue #34:
+- Bounded multi-child delegation waves completed and accepted.
+- Exact-rational WAIT_ALL and PARTIAL barrier behavior completed.
+- Authoritative barrier resolution, timeout, cancellation, execution expiry,
+  recovery, residual closure, and parent resumability completed.
+- Issue #34 closed after Increment 4 and complete implementation acceptance.
+
+Issue #250 validation sequence:
+- PR #251:
+  - normal Research runtime creates one immutable three-child Analysis wave;
+  - Analysis children are independently claimable and executable;
+  - WAIT_ALL reaches authoritative SATISFIED;
+  - Research resumes through continuation version 2;
+  - resumed Research remains lifecycle-only;
+  - no Issue #35 aggregation, ranking, attribution, or synthesis.
+- PR #252:
+  - Prototype Console gained an authoritative collaboration read projection;
+  - parent, children, barrier policy, child states, wave resolution, residual
+    closure, and parent completion became human-visible.
+- PR #253:
+  - Compose now passes the Research delegation mode;
+  - local authenticated-runtime credential bootstrap added;
+  - production root-authority ingestion aligned with the accepted wave policy;
+  - claim-time and delegation-time v1/v2 compatibility aligned;
+  - stale exact-bounds tests corrected.
+- PR #254:
+  - deterministic adverse-lifecycle E2E scenarios added:
+    - PARTIAL 2/3 satisfaction and residual closure;
+    - canonical failed child under WAIT_ALL;
+    - acknowledged execution expiry to recovery_required;
+    - authorized restore_claimable recovery and epoch-2 reclaim;
+    - wave timeout and residual closure.
+
+Human acceptance:
+- WAIT_ALL scenario observed through the real Prototype Console:
+  - three Analysis children completed;
+  - WAIT_ALL;
+  - SATISFIED;
+  - Research parent completed.
+- PARTIAL scenario observed through the real Prototype Console:
+  - two Analysis children completed;
+  - one child displayed as RESIDUAL CLOSED;
+  - PARTIAL;
+  - SATISFIED;
+  - Research parent completed.
+- Issue #35 aggregation boundary remained explicitly visible in the final
+  lifecycle acknowledgment.
+
+Portability evidence:
+- Happy-path acceptance was completed on the Mac.
+- PARTIAL/residual acceptance was completed on the PC.
+- The PC generated its own git-ignored runtime and Redis credentials.
+- No secrets were copied between machines.
+- Main synchronized cleanly through GitHub between Mac and PC.
+
+Final repository outcome:
+- Issue #33 parent tracker reconciled and closed after #219 through #224 were
+  confirmed closed.
+- Issue #38 reconciled as completed by the newer validation sequence.
+- Issue #37 narrowed to post-#35 display of structured specialist
+  contributions.
+- Issue #250 updated with final evidence and closed.
+- Issue #35 is now the next substantive v0.6.0 capability.
+- Issue #36 remains the later observational tracing capability.
+
+#### Integration findings
+
+The real assembled-system exercise found gaps that earlier focused validation
+had not exposed:
+
+1. Compose did not pass the Research collaboration mode.
+2. Local authenticated-claim execution lacked a reproducible credential
+   bootstrap.
+3. Preserved Redis AOF state could not replay under the current ACL policy.
+4. The replay-integrity health gate correctly refused to report Redis healthy.
+5. Existing local environment settings initially selected Tavily and
+   Cloudflare rather than the intended stub providers.
+6. Normal root-task ingestion still created a v1 authority incompatible with a
+   three-child wave.
+7. The earlier E2E fixture had masked that defect by manually replacing the
+   production-created authority.
+8. Claim persistence and delegation acceptance had drifted in their v1/v2
+   compatibility behavior.
+9. Full CI found stale pre-v2 assumptions not reached by the focused suites.
+10. Live Redis execution continued to provide evidence not available from
+    in-memory implementations alone.
+
+Engineering principle reinforced:
+- The pipeline does not end at a green check.
+- Agent completion reports are claims to verify, not proof.
+- Human acceptance and real integration testing uncover different classes of
+  defects than unit, contract, and CI validation.
+- Every issue should leave the development system slightly better at choosing,
+  building, verifying, and explaining the next issue.
+
+#### Antigravity capacity observations
+
+Primary Antigravity models during this period:
+- Gemini 4 Hydrogen High for selected deep architecture/review work.
+- Gemini 3.8 Flash Medium/High for bounded planning, implementation, and
+  correction work.
+
+Hydrogen observation:
+- Approximately 70% of the Gemini weekly allowance was consumed during the
+  intensive Issue #34 work over roughly two days.
+- Hydrogen appeared materially more quota-expensive than earlier Flash work.
+- Decision:
+  - avoid Hydrogen for the remainder of the weekly window;
+  - use Gemini 3.8 Flash for routine and bounded implementation;
+  - reserve deeper models for architecture decisions where the added reasoning
+    value justifies the cost.
+
+Late-window checkpoints:
+- Gemini weekly remaining: approximately 12% before the live 409 investigation.
+- Gemini weekly remaining: approximately 7% after the Fix A+ implementation.
+- Gemini weekly remaining: approximately 6% after the compatibility correction.
+- Gemini weekly remaining: approximately 5% before the Issue #250 Increment 3
+  read-only plan.
+- Gemini weekly remaining: approximately 3% after Increment 3A implementation.
+- Final observed Gemini weekly remaining: approximately 2.6%.
+- Gemini five-hour capacity remained materially higher than the weekly bucket,
+  showing that the weekly allowance became the governing constraint.
+
+Third-party Antigravity bucket:
+- Claude/GPT weekly remaining stayed at 100%.
+- Claude/GPT five-hour remaining stayed at 100%.
+- No third-party Antigravity model consumption was observed during this sprint.
+
+Operational decision:
+- Treat weekly quota as a hard development-capacity constraint.
+- Continue useful work until the quota is exhausted rather than preserving a
+  small unusable remainder.
+- If Gemini capacity exhausts:
+  - preserve the current working tree;
+  - transfer the exact unfinished scope to Muse;
+  - do not restart repository archaeology from the beginning.
+- For the six days until reset, prefer Gemini 3.8 Flash over Hydrogen.
+- Ignore Claude models for Tiny Robot Lab work for the next five months unless
+  explicitly reconsidered.
+
+Promotional-plan question:
+- Current Google AI / Antigravity access is provided through a six-month
+  Verizon promotion.
+- It remains unverified whether the promotional entitlement permits buying
+  additional AI credits for Antigravity overage.
+- Planned observation:
+  - allow the Gemini weekly bucket to reach exhaustion;
+  - inspect the actual account UI for top-up or overage options;
+  - do not infer promotional-plan behavior from ordinary paid-plan guidance.
+
+#### Muse capacity and outcome observations
+
+Muse configuration:
+- Muse Code High Usage.
+- muse-spark-1.3 High for independent review and bounded correction.
+- Contributor mode used for repository work intended for GitHub and containing
+  no private or secret data.
+
+Observed Muse checkpoints:
+- Weekly usage remained approximately 42% to 43% during the late collaboration
+  sprint.
+- Short-window usage commonly remained around 0% to 2% for focused reviews.
+- Multiple reviews completed with very small displayed movement.
+
+Muse work performed:
+- Independent review of the production wave HTTP 409 diagnosis.
+- Review identified that changing root ingestion alone would break
+  single-child delegation.
+- Recommended the paired Fix A+:
+  - v2 root baseline for new roots;
+  - dual-version tolerance in the single-child authority gate.
+- Independent implementation review approved Fix A+ with non-blocking notes.
+- CI-failure diagnosis found a real claim-time/delegation-time compatibility
+  mismatch rather than merely stale tests.
+- Exact-bounds failure diagnosis found one stale pre-v2 test case.
+- Independent review of Issue #250 Increment 3A approved all four adverse
+  lifecycle scenarios with no blockers.
+
+Tool-selection observation:
+- Muse delivered strong adversarial review value per displayed quota movement.
+- Muse was especially effective for:
+  - read-only architecture validation;
+  - code/Lua authority review;
+  - compatibility analysis;
+  - identifying inconsistencies between test doubles and production;
+  - bounded corrections after CI findings.
+- Contributor mode is appropriate only when repository content is intended for
+  contribution and no private data, secrets, or local-only material is in
+  scope.
+
+#### Comparative workflow observations
+
+Flash:
+- Effective for repository inspection, bounded implementation, and focused
+  correction.
+- Increment 3A was completed with low remaining weekly capacity.
+- A clear capacity-exhaustion handoff protocol reduced the risk of losing work.
+
+Hydrogen:
+- Useful for deep architecture/reasoning.
+- Too expensive for routine work under the observed weekly quota.
+
+Muse:
+- Strong independent reviewer and viable implementation fallback.
+- Displayed capacity movement was much smaller than Gemini for several focused
+  reviews.
+- Separate provider accounting preserved optionality when Gemini approached
+  exhaustion.
+
+Fusion:
+- Monthly reset remained available as a separate future capacity pool.
+- GitHub Copilot code review was deliberately avoided because prior use
+  coincided with a large Copilot Pro credit increase.
+- Prefer bounded local reviews unless GitHub Copilot review is explicitly
+  justified.
+
+Human role:
+- Human review selected architecture, scope, exception handling, release
+  evidence, and acceptance boundaries.
+- Human testing found production defects after extensive automated success.
+- Human observation prevented:
+  - premature acceptance of a green test suite;
+  - unsafe broad fixes;
+  - accidental external-provider use;
+  - misleading issue dependencies;
+  - duplicated roadmap scope.
+
+#### Tiny Capacity Lab candidate experiments parked during the sprint
+
+1. Google Apps Script:
+- Potential Gmail notification normalization.
+- Potential Google Sheets-backed observation collection.
+- Potential lightweight webhook or Google-side automation bridge.
+- Must remain observational or integrative, not authoritative.
+
+2. Cloudflare Vectorize / Search for Agents:
+- Evaluate candidate retrieval over public Tiny Robot Lab documentation.
+- Source documents and provenance remain authoritative.
+- Vector similarity is candidate retrieval only, never truth, permissions, or
+  task state.
+
+3. GCP Free Tier / home-core-dev:
+- Leading candidate for a persistent pre-production environment.
+- Candidate services include:
+  - one e2-micro VM;
+  - Cloud Run;
+  - Cloud Run functions;
+  - Firestore;
+  - Cloud Storage;
+  - BigQuery;
+  - Cloud Build and Artifact Registry;
+  - Secret Manager;
+  - Pub/Sub;
+  - Cloud Logging and Monitoring.
+- Required controls:
+  - billing account alerts and low thresholds;
+  - free-tier-eligible region and disk type;
+  - strict network-egress awareness;
+  - no accidental NAT, load balancer, paid image, or oversized disk;
+  - explicit resource teardown and image retention policy.
+- Evaluate actual Tiny Agent Lab memory, CPU, swap, disk, restart/replay, and
+  task-latency behavior rather than assuming an e2-micro is sufficient.
+
+4. AWS and Azure comparison:
+- Compare temporary free/credit VM options with the GCP always-free candidate.
+- Evaluate on actual cost guardrails, persistence, Docker usability, network
+  limits, monitoring, and ease of preventing accidental charges.
+
+5. SAP BTP interoperability:
+- Future governed experiment through an open external-tool boundary.
+- Keep Tiny Agent Lab SAP-independent.
+- Use BTP only as an experimental external capability.
+- Validate free-tier/trial service limits before selecting a scenario.
+
+6. Local model experiment:
+- After Tiny Agent Lab v0.6.0, evaluate PrismML Ternary Bonsai 2.5 27B as a
+  local agentic coding and private-knowledge specialist.
+- Compare against cloud tools on bounded real Tiny Robot Lab tasks.
+- Measure quality, tool use, time, quota, local resource use, and human
+  acceptance.
+
+#### Practical conclusion
+
+The nominal 80% Tiny Agent Lab / 20% Tiny Capacity Lab allocation was not
+followed as a strict daily accounting rule during the collaboration sprint.
+
+However, the sprint generated substantial Tiny Capacity Lab evidence:
+
+- provider quota movement;
+- reset-window behavior;
+- model/tool-routing decisions;
+- quality-per-capacity observations;
+- cross-provider fallback strategy;
+- human correction value;
+- integration-test value;
+- portability evidence across Mac and PC;
+- future cloud-cost and infrastructure experiments.
+
+Do not attempt to repay skipped Tiny Capacity Lab time by mechanically working
+120% to 140%.
+
+Instead:
+- use the next dedicated Tiny Capacity Lab session to normalize and harvest
+  the accumulated evidence;
+- update the research notebook and structured observations;
+- select one small experiment, likely Google Apps Script observation
+  collection or the GCP home-core-dev feasibility spike;
+- keep Tiny Agent Lab #35 architecture work separate from the Tiny Capacity
+  Lab session.
