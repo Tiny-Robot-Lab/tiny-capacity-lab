@@ -671,6 +671,330 @@ A future controlled experiment is planned to evaluate character fidelity and del
 
 New detailed observations after the v1 archive boundary are recorded here.
 
+### November 24 to 29, 2026: reconciled observations
+
+Added 2026-12-26 from unpublished working notes written during the period. This
+section adds detail that the collaboration sprint section below does not have.
+It does not change that section or any entry under Corrections and superseded
+statuses.
+
+How to read it:
+
+- **Capacity readings are reported.** They come from the working notes, not
+  from v1 or raw provider output kept in this repository.
+- **Issue, pull request, and CI outcomes are observed** in the linked GitHub
+  records, checked on 2026-12-26. GitHub times are UTC. Section dates are the
+  dates used in the notes.
+- **Test counts and review verdicts are reported.** Most also appear in the
+  linked pull request descriptions. They were not rerun for this entry.
+- "Points" means percentage points. Percentages are rounded to two decimals,
+  and movements were calculated before rounding.
+- A movement is given only between two readings. Where no reset time was
+  recorded, the two readings are not confirmed to share one quota window.
+
+#### November 24 to 25: mixed development session
+
+The session covered a routing-classifier experiment, Redis access-control work
+for Issue #229, and architecture review. It was not a controlled benchmark, and
+before-and-after readings were not taken for every tool.
+
+Gemini 4 Hydrogen in Antigravity, remaining capacity (reported):
+
+| Reading | Weekly | Five-hour |
+| :--- | ---: | ---: |
+| First | 85% | 40% |
+| Second | 83% | 36% |
+| Later | 65% | 25% |
+
+- The first two readings differ by 2 points weekly and 4 points five-hour. No
+  reset times were recorded with any of the three.
+- The first reading is higher than the last #224 weekly reading of 69.97%
+  remaining. The notes record no reset between them, so that interval is
+  unknown. Do not subtract across it.
+- Hydrogen seemed faster than Gemini 3.8 Flash in use, and seemed to draw down
+  the shared Gemini allowance faster. This is an impression, not a measurement.
+
+Other tools (reported):
+
+- **Copilot Fusion Standard** stopped at a required architecture checkpoint
+  after 24 steps and 2 minutes 50 seconds, with no files changed. It had found
+  a dispatch path that prevented proof of the replay inventory assumed by ADR
+  0009. No credit reading was taken for this run.
+- **Gemini 4 Neon High** reviewed the draft of
+  [ADR 0009](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/blob/main/docs/adr/0009-disabled-default-user-write-only-aof-replay-authority.md)
+  and returned "acceptable with required revisions". The ADR was revised before
+  acceptance and records the same verdict. No capacity reading was taken.
+- **Muse** showed 0% of the current window used at the start. No later reading
+  was taken, so no usage can be stated.
+
+Local classifier result, published in
+[PR #239](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/pull/239): a
+small supervised SetFit model scored 32 of 36 (88.9%) on withheld validation
+cases. Median decision time was about 0.05 seconds on the CPU of a small x86-64
+machine. That record
+describes this as a diagnostic result, not production accuracy, and keeps
+deterministic routing authoritative.
+
+#### November 24 to 25: Issue #229 implementation, review, and closure
+
+Outcome (observed): Issue
+[#229](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/issues/229) closed
+2026-11-26T04:56:03Z through
+[PR #240](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/pull/240). The
+pull request changed 72 files (16,032 additions, 568 deletions). Its main
+enforcement commit changed 35 files (9,327 additions, 500 deletions).
+
+Fusion credits (reported):
+
+| Run | Before | After | Movement | Result |
+| :--- | ---: | ---: | ---: | :--- |
+| Read-only replay-inventory investigation, Fusion Standard | 1,010.0 | 1,024.8 | 14.8 | Narrow ADR clarification required |
+| Implementation pass, Fusion Standard with MAI Code 2 Flash | 1,069.8 | 1,074.4 | 4.6 | Substantial progress, not complete |
+
+The credits used before the first run and between the two runs are covered by
+U-02. Their cause is still unknown.
+
+Gemini 4 Hydrogen at Medium reasoning, remaining capacity (reported):
+
+| Checkpoint | Weekly | Five-hour | Weekly movement | Five-hour movement |
+| :--- | ---: | ---: | ---: | ---: |
+| Start | 65.40% | 100% | | |
+| Repository-wide validation of review findings | 63.59% | 92.76% | 1.81 | 7.24 |
+| Main corrective implementation | 59.60% | 76.77% | 4.00 | 15.99 |
+| Narrow truncated-tail policy review | 58.59% | 75.76% | 1.00 | 1.01 |
+| First Linux portability correction | 55.65% | 63.99% | 2.94 | 11.77 |
+| Replay-seal test correction | 54.81% | 60.61% | 0.84 | 3.37 |
+| During CodeQL remediation | 54.30% | 58.57% | 0.51 | 2.04 |
+
+- Weekly movement from first to last reading was 11.11 points. No reset times
+  were recorded with these readings.
+- The Claude/GPT group stayed at 100% weekly and five-hour throughout.
+- Broad implementation and cross-platform debugging moved the meter more than
+  the narrow read-only review. Task size and context were not controlled.
+
+Review and CI findings:
+
+- Muse High returned "changes required" after about 6 minutes (reported). It
+  found gaps in CI coverage, replay-selector evidence, and exception handling.
+  No Muse capacity reading was taken.
+- Muse also suggested removing write selectors kept for the disabled default
+  Redis user. Validation against the repository and Redis behavior found that
+  this could break replay, so the suggestion was rejected (reported). ADR 0009
+  is the governing decision.
+- The first three commits checked by CI on PR #240 failed "Test and Lint". The
+  fourth passed it but still failed CodeQL. The fifth passed both (observed).
+  The notes attribute the test failures to Linux file ownership, replay-seal
+  inspection, and packaging checks that local macOS runs had not exposed.
+- Final reported results: 2,079 default tests passed, 22 live Redis ACL tests
+  passed, and 7 live rotation and replay tests passed.
+
+#### November 26 to 28: Issue #34 bounded multi-child delegation
+
+Outcome (observed): accepted
+[ADR 0011](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/blob/main/docs/adr/0011-bounded-multi-child-delegation-waves-and-authoritative-barrier-resolution.md)
+and four increments were merged. Issue
+[#34](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/issues/34) closed
+2026-11-28T02:33:22Z.
+
+| Step | Pull request | Merged (UTC) | Independent review (reported) | First CI run (observed) |
+| :--- | :--- | :--- | :--- | :--- |
+| ADR 0011 | [#245](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/pull/245) | 2026-11-27T06:20:07Z | Gemini 4 Neon High; findings incorporated | Passed |
+| Increment 1: contracts and policy | [#246](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/pull/246) | 2026-11-27T07:06:56Z | Reviewed and accepted; reviewer not recorded | Passed |
+| Increment 2: wave acceptance | [#247](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/pull/247) | 2026-11-27T08:55:58Z | Gemini 4 Hydrogen High: correction required (five blockers), then approve | Failed, then passed |
+| Increment 3: barrier resolution | [#248](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/pull/248) | 2026-11-27T17:24:45Z | Muse Spark 1.3 High: approve; Hydrogen High: approve | Failed, then passed |
+| Increment 4: timeout, cancellation, recovery | [#249](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/pull/249) | 2026-11-28T02:33:20Z | Muse High: approve; Fusion: one blocker, then ready to accept | Failed, then passed |
+
+Gemini remaining capacity (reported):
+
+| Checkpoint | Weekly | Five-hour | Resets recorded |
+| :--- | ---: | ---: | :--- |
+| Increment 2, first retained reading | 84.47% | 71.28% | None |
+| Increment 2, later | 75.75% | 38.59% | None |
+| Increment 2, later | 73.66% | 29.67% | None |
+| Increment 2, last retained reading | 72.75% | 23.29% | None |
+| After Increment 3 implementation | 61.17% | 54.92% | Weekly 2026-12-04T00:10:02Z; five-hour 2026-11-27T20:37:07Z |
+| After Hydrogen High review of Increment 3 | 59.30% | 45.56% | Unchanged from the previous row |
+| Final PR correction, Increment 4 | About 30.18% | Not recorded | None |
+
+- **Increment 2**: 11.73 points weekly and 48.00 points five-hour between the
+  first and last retained readings. This covers corrections, review, live Redis
+  tests, and CI fixes. No reading was kept from before the work began.
+- **Increment 3 implementation**: weekly remaining was 11.58 points lower than
+  the last Increment 2 reading. The five-hour window had reset, so its
+  five-hour usage is unknown.
+- **Hydrogen High review of Increment 3**: 1.87 points weekly and 9.37 points
+  five-hour. This is the only pair here confirmed to share both windows.
+- **Increment 4 corrections with Gemini 3.8 Flash Medium**: about 0.66 points
+  weekly and 2.92 five-hour for client fixes, and about 0.98 weekly and 2.15
+  five-hour for a stale test. The notes give these movements without endpoints.
+- The first Increment 2 reading is higher than the last #229 reading of 54.30%.
+  No reset was recorded between them. Do not subtract across that interval.
+
+Muse used capacity (reported, whole percentages):
+
+| Checkpoint | Current window | Weekly |
+| :--- | ---: | ---: |
+| After Increment 3 review | 18% | 32% |
+| After broad Increment 4 review | 19% | 38% |
+| After focused version-2 context check | 25% | 40% |
+
+- The first row was read at 2026-11-27T16:48:02Z. Its window reset was
+  2026-11-27T21:29:02Z and its weekly reset 2026-11-30T00:00:00Z. No reset times
+  were kept for the other rows, so the current-window values may span a reset
+  and should not be subtracted.
+- Muse returned no usage data just before the Increment 3 review. The cost of
+  that review is therefore unknown. It took 18 minutes 47 seconds, with
+  contributor mode off.
+- The 6-point weekly change during the Increment 4 review includes other
+  activity and cannot be assigned to the review alone.
+
+Fusion credits (reported): 1,074.4 before the whole-issue review, 1,075.0 after
+it, and 1,075.6 after the final follow-up, or 1.2 credits in total. For the
+follow-up, the account total moved 0.6 while the per-request display showed 0.5.
+Both are kept because the displays use different precision.
+
+Review and validation findings:
+
+- Fusion's whole-issue review found that the public resumed-continuation context
+  still supported only version 1. The earlier Increment 4 reviews had not
+  reported it. Muse confirmed the fix and found two small client defects.
+- The three failed CI runs came from missing replay evidence for new key
+  families, a test fixture without a continuation version, and a test
+  expectation that version-2 state had made stale (reported). Follow-up commits
+  passed (observed).
+- For one large file, the default Git diff showed 5,475 additions and 2,315
+  deletions. A patience diff of the same change showed 3,173 and 13. For large
+  embedded-script insertions, check a patience diff before concluding that
+  existing code was rewritten.
+
+#### November 27: capacity ledger for the lifecycle validation increments
+
+This ledger covers the first two Issue #250 increments:
+[PR #251](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/pull/251), merged
+2026-11-28T05:41:22Z, and
+[PR #252](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/pull/252), merged
+2026-11-28T07:26:39Z. All Gemini rows used Gemini 3.8 Flash Medium (reported).
+
+| Work segment | Weekly remaining | Weekly movement | Five-hour remaining after |
+| :--- | ---: | ---: | ---: |
+| Start of segment | 30.0% | | 96% |
+| Initial investigation | 29.7% | 0.3 | Not recorded |
+| Increment 1 design and implementation | 25.3% | 4.4 | 78% |
+| Increment 1 cleanup and Redis investigation | 24.4% | 0.9 | 75% |
+| Increment 2 design | 23.5% | 0.9 | 71% |
+| Increment 2 implementation | 20.3% | 3.2 | 57% |
+| Increment 2 correction pass | 19.4% | 0.9 | 53% |
+| **Total** | **30.0% to 19.4%** | **10.6** | |
+
+- No reset times were recorded in the ledger. The notes say the five-hour window
+  was close to a reset, so its readings are not a task total.
+- **Model attribution**: the ledger also labels the roughly 70 points used on
+  Issue #34 as Hydrogen High. The detailed notes show Hydrogen at both Medium
+  and High, plus Flash Medium corrections. Treat about 70 points as the total
+  for the issue, not as the cost of one model or reasoning level. The "about
+  100%" starting point is approximate, and the first retained reading was
+  84.47%.
+- Antigravity reports one shared Gemini pool, so it cannot separate Hydrogen
+  from Flash.
+- **Muse High** stayed at 41% weekly used across the recorded reviews, while the
+  current window went from 1% to 3% used. Whole-percentage readings do not prove
+  zero weekly use.
+- **Fusion** was not used. The ledger says about one-third of the allowance
+  remained. The last reading, 1,075.6 of 1,500 credits, leaves 28.29%. Both are
+  kept.
+
+Muse High approved Increment 1 with non-blocking notes. It blocked Increment 2
+because incomplete state could be shown as valid, then approved the correction.
+PR #252 records the same sequence. The initial implementation had already passed
+its focused tests.
+
+#### November 29: Issue #35 specialist-result aggregation
+
+Outcome (observed): accepted
+[ADR 0012](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/blob/main/docs/adr/0012-authoritative-multi-child-specialist-result-aggregation.md)
+and four increments were merged. Closure is recorded in S-02. The final commits
+of all five pull requests passed CI and CodeQL.
+
+| Step | Pull request | Merged (UTC) |
+| :--- | :--- | :--- |
+| ADR 0012 | [#255](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/pull/255) | 2026-11-29T09:11:31Z |
+| Increment 1: contribution contracts | [#256](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/pull/256) | 2026-11-29T19:11:37Z |
+| Increment 2: bundle assembly, not yet active | [#257](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/pull/257) | 2026-11-29T21:16:20Z |
+| Increment 3: activation and synthesis | [#258](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/pull/258) | 2026-11-29T22:34:34Z |
+| Increment 4: test-only acceptance | [#259](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/pull/259) | 2026-11-29T23:33:23Z |
+
+Gemini 3.8 Flash Medium (reported):
+
+- One reconnaissance task moved weekly remaining from 3.13% to about 1.48%, and
+  five-hour remaining from 100% to 94.39%. U-01 covers how these weekly readings
+  relate to the 2.6% reading. No reset times were recorded.
+- The task ran on an outdated checkout at `b5a84fb`, the merge of PR #252. That
+  checkout lacked PRs #253 and #254, and the report wrongly said that #254 was
+  not merged. The notes attribute the error to the checkout, not to the model's
+  reasoning.
+- Flash was not used again in this session. The remainder was kept to observe
+  what happens at exhaustion. The sprint section records the opposite policy, to
+  use the quota until exhausted. Both are kept as dated decisions.
+
+Muse Spark 1.3 High (reported) did the repository validation, drafting,
+implementation, and independent reviews, with fresh sessions for review:
+
+- Weekly used: 44%, 45%, 47%, 50%, 52%, 62%, 63%.
+- Current window used: 1%, 3%, 8%, 16%, 20%, 50%, 53%.
+- Weekly use rose 19 points between the first and last readings. No reset times
+  were recorded.
+- The five merges span more than 14 hours, longer than one five-hour window. The
+  current-window readings cannot be treated as one window's usage.
+- The largest rise came during Increment 3, which changed the most production
+  behavior.
+- Contributor mode was off at first and turned on later. There was no controlled
+  comparison, so its effect is unknown.
+
+Validation and acceptance:
+
+- PR #259 reports 28 of 28 new acceptance tests passing and a full run of 2,418
+  passed, 1 skipped, and 124 deselected. Four network tests could not run in the
+  Muse sandbox.
+- Live Redis and ACL validation was not available in that environment, and the
+  acceptance evidence did not claim it.
+- The final Muse High review returned "approve with non-blocking notes" and no
+  blockers. The notes describe a separate human gate for each increment
+  (reported). ADR 0012 records human acceptance of the architecture (observed).
+- Reviews found problems that passing tests had missed. Examples are oversized
+  bundle limits, identity fields allowed inside free-form sources, and missing
+  tests for state changes during assembly.
+
+#### Interim statuses superseded within this period
+
+| Interim status in the notes | Superseded by |
+| :--- | :--- |
+| Issue #229 implementation pass "not final completion" | PR #240 merged 2026-11-26T04:56:01Z |
+| Issue #34 Increment 3 uncommitted, awaiting review and acceptance | PR #248 merged 2026-11-27T17:24:45Z |
+| Timeout, cancellation, and recovery left for Increment 4 | PR #249 merged 2026-11-28T02:33:20Z |
+| Issue #35 bundle delivery present but not active | PR #258 merged 2026-11-29T22:34:34Z |
+
+#### Lessons from this period
+
+These are inferred from uncontrolled work. They do not rank providers.
+
+- **Check the checkout first.** Before repository-grounded work on another
+  machine, confirm that local `main` matches `origin/main`. Capable reasoning on
+  outdated files still gives wrong answers.
+- **Validate review findings too.** Independent review found real defects, but
+  one suggestion on Issue #229 would have weakened replay safety.
+- **Use different reviewers for different scopes.** The whole-issue review found
+  a gap between increments that increment-level reviews had not reported.
+- **Treat local success as partial evidence.** Linux CI exposed failures that
+  macOS runs had hidden.
+- **Keep prompts narrow once the architecture is settled.** Narrow reviews and
+  corrections moved the meter less than broad passes in these notes.
+- **Record the reset time with every reading.** Most movements above cannot be
+  confirmed within one window because it is missing. Also record the tool,
+  model, reasoning level, task scope, elapsed time, and outcome.
+
+Open comparisons suggested by this period, none started: contributor mode on
+and off for the same task, and Muse Medium, High, and xhigh on one fixed review.
+
 ## Archive and provenance
 
 - **Authoritative archive**: `AI-DEVELOPMENT-CAPACITY-RESEARCH-NOTEBOOK.md` (v1) remains the permanent, immutable, byte-for-byte authoritative chronological ledger of raw capacity measurements and task notes.
