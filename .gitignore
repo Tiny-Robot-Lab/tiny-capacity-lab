@@ -8,3 +8,7 @@ __pycache__/
 data/
 diagnostics/
 *.local.json
+
+# Raw session exports and editor recovery files may contain private evidence.
+docs/evidence/muse/
+*.save
