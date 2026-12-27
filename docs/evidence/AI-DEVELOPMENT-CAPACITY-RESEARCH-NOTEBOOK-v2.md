@@ -26,6 +26,263 @@ Detailed observations collected before this notebook are preserved in:
 This v2 notebook carries forward consolidated findings and final dispositions.
 The v1 notebook remains authoritative for raw historical checkpoints.
 
+## Corrections and superseded statuses
+
+Added 2026-12-26. This section corrects figures and statuses published earlier
+in this notebook. The original wording stays in place and is marked where it is
+superseded. Where a task entry and this section disagree, use this section.
+
+How to read an entry:
+
+- **Source**: "v1" is `AI-DEVELOPMENT-CAPACITY-RESEARCH-NOTEBOOK.md`, with line
+  numbers. "Unpublished working notes" are private notes that are described
+  here but not reproduced. "GitHub" is the public issue or pull request record.
+- **Classification**: observed, reported, inferred, or unknown, as defined for
+  this directory.
+- **Reason**: for C-01 through C-10, the published figure does not match the
+  readings recorded in v1. How the published figures arose is unknown.
+- Percentages are rounded to two decimals; v1 keeps full precision. "Points"
+  means percentage points. Muse reports whole percentages only.
+
+### Corrected measurements
+
+**C-01: Tiny Agent Lab #221, Gemini weekly**
+
+- Superseded: 78.50% to 67.57% remaining, 10.93 points across seven phases.
+- Corrected: 79.04% to 67.65% remaining, 11.39 points across phases 1 to 7. A
+  later correction pass used a further 2.74 points (100% to 97.26%) in a new
+  weekly window. Do not add the two segments as one window's usage.
+- Source: v1 lines 2989, 3459, 3694 to 3706.
+- Status: superseded. Classification: observed.
+- Reason: endpoints and total do not match v1, and the later window was omitted.
+
+**C-02: Tiny Agent Lab #221, Gemini five-hour**
+
+- Superseded: 26.41 points in window 1 and 23.36 points in window 2.
+- Corrected: 5.78 points measured before the reset, then 22.10 points measured
+  in the window resetting at 2026-11-21T10:22:28Z. The later correction pass
+  used 9.10 points from a new 100% baseline.
+- Unknown: usage during the initial implementation, because the window changed
+  during that phase.
+- Source: v1 lines 3020, 3052, 3084 to 3088, 3131, 3211, 3466, 3707.
+- Status: superseded. Classification: observed; the two window totals are sums
+  of v1's per-phase movements.
+- Reason: neither published window total matches v1.
+
+**C-03: Tiny Agent Lab #221, independent reviews**
+
+- Superseded: Muse 19% five-hour and 4% weekly; Fusion about 20 credits.
+- Corrected: Muse 5 points in the current window (0% to 5% used) and 2 points
+  weekly (13% to 15% used). Fusion 6.5 credits: 5.2 for the failed first
+  attempt and 1.3 for the successful retry.
+- Source: v1 lines 3369 to 3379, 3677 to 3679.
+- Status: superseded. Classification: observed.
+- Reason: the published figures do not match v1.
+
+**C-04: Tiny Agent Lab #222, Muse**
+
+- Superseded: a correction pass that used 20 points in a fresh five-hour
+  window, tracked across two windows.
+- Corrected: all recorded passes fall in one current window, which went from 0%
+  to 16% used (implementation), stayed at 16% (Redis migration), then reached
+  20% and 23% (two correction passes). Weekly use went from 15% to 23%.
+- Source: v1 lines 3761 to 3766, 3822 to 3831, 3913 to 3925, 4046 to 4059.
+- Status: superseded. Classification: observed. No movement in the Redis
+  migration pass does not prove zero use.
+- Reason: 20% was a cumulative reading, not the usage of one pass, and v1
+  records the window reset as unchanged.
+
+**C-05: Tiny Agent Lab #223, Gemini**
+
+- Superseded: about 8 to 12% five-hour, measured within a single window.
+- Corrected: implementation used 42.24 points five-hour and 12.66 points
+  weekly. The later correction pass used 3.61 points weekly and crossed a
+  five-hour reset, so its five-hour total is unknown.
+- Source: v1 lines 4149 to 4150, 4193 to 4212.
+- Status: superseded. Classification: observed.
+- Reason: the published range does not match v1, and the work was not confined
+  to one five-hour window.
+
+**C-06: LANRoster #10, Muse**
+
+- Superseded: initial pass 12% five-hour and 1% weekly; correction pass 10%
+  five-hour and 1% weekly.
+- Corrected: initial pass 10 points current-window and 3 points weekly;
+  correction pass 3 points current-window and 2 points weekly.
+- Source: v1 lines 1675 to 1676, 1733 to 1734.
+- Status: superseded. Classification: observed.
+- Reason: the published figures do not match v1.
+
+**C-07: LANRoster #11, Muse**
+
+- Superseded: 11% five-hour and 2% weekly.
+- Corrected: 3 points current-window (16% to 19% used) and 1 point weekly (12%
+  to 13% used).
+- Source: v1 lines 1808 to 1822.
+- Status: superseded. Classification: observed.
+- Reason: the published figures do not match v1.
+
+**C-08: LANRoster #12, Gemini**
+
+- Superseded: 3.29 points five-hour and 1.13 points weekly.
+- Corrected: 4.75 points five-hour and 1.21 points weekly.
+- Source: v1 lines 1885 to 1902.
+- Status: superseded. Classification: observed.
+- Reason: the published figures do not match v1.
+
+**C-09: LANRoster #13, Gemini weekly**
+
+- Superseded: 81.06% to 79.52% remaining, about 1.53 points.
+- Corrected: 81.06% to 77.92% remaining, 3.14 points across four phases.
+- Source: v1 lines 2680, 2768, 2788.
+- Status: superseded. Classification: observed.
+- Reason: the published endpoint and total do not match v1.
+
+**C-10: Cross-repository governance audit, Gemini**
+
+- Superseded: about 8.4 points five-hour and 2.4 points weekly.
+- Corrected: 4.10 points five-hour (3.10 initial, 1.00 correction) and 1.83
+  points weekly. The correction pass showed no weekly movement at the
+  precision reported.
+- Source: v1 lines 2102 to 2119, 2178 to 2195.
+- Status: superseded. Classification: observed.
+- Reason: the published figures do not match v1.
+
+**C-11: ADR-0007, Fusion**
+
+- Superseded: "initial draft 10.0 credits".
+- Corrected: 10.0 credits covers three passes: initial draft 3.1, human-review
+  revision 2.2, and validation of the Argon findings 4.7. The published
+  17.3-credit total is unchanged.
+- Source: v1 lines 130 to 135, 222 to 228.
+- Status: label superseded, total confirmed. Classification: observed.
+- Reason: a combined figure was labeled as a single pass.
+
+**C-12: Tiny Agent Lab #220, Gemini interim and final totals**
+
+- Superseded: "initial pass" 7.73 points weekly, and 11.45 points for
+  five-hour window 2. Both were interim totals at a mid-task checkpoint.
+- Corrected, weekly before the reset: 70.48% to 56.54% remaining, 13.94 points
+  at the last recorded checkpoint.
+- Corrected, five-hour before the weekly reset: window 1 used 16.62 points, as
+  published. Window 2 reached 30.91 points at the last recorded checkpoint.
+- Confirmed, after the weekly reset: 13.96 points weekly and 46.36 points
+  five-hour, as published. This is a separate segment. Do not add it to the
+  totals above.
+- Reset boundaries: the weekly reset shown was 2026-11-20T22:52:22Z before the
+  reset and 2026-11-24T23:41:47Z after it. The first five-hour reset shown
+  after it was 2026-11-18T04:41:47Z. No reset time is recorded for five-hour
+  windows 1 and 2.
+- Unknown: any use between the last checkpoint and the weekly reset. The 13.94
+  points also include 1.27 points between two checkpoints (61.42% to 60.16%)
+  that v1 does not assign to a pass.
+- Source: v1 lines 720 to 730, 741, 754, 816 to 824, 835, 861, 873 to 877, 927,
+  955 to 956, 967 to 976, 1215 to 1216.
+- Status: superseded in part. Classification: observed; the 1.27-point interval
+  is calculated from two observed readings.
+- Reason: v1 labels the published figures as movement "so far", and later
+  checkpoints in the same windows recorded higher totals.
+
+**C-13: Tiny Capacity Lab Antigravity adapter, Gemini**
+
+- Superseded: about 1.7 to 2.5 points weekly across both passes, and a
+  five-hour reset between the initial and correction passes.
+- Corrected, weekly: 0.85 points for the correction pass (86.53% to 85.68%
+  remaining).
+- Corrected, five-hour: 1.72 points for the initial pass and 1.59 points for
+  the correction pass, 3.31 points in one window.
+- Reset boundaries: the five-hour reset came before the initial-pass
+  checkpoint, not between the passes. Both passes show a five-hour reset of
+  2026-11-18T09:41:47Z and a weekly reset of 2026-11-24T23:41:47Z.
+- Unknown: weekly use in the initial pass, because v1 records no weekly reading
+  taken before it. The two-pass weekly total is therefore also unknown.
+- Source: v1 lines 1274 to 1291, 1306, 1324 to 1346.
+- Status: superseded. Classification: observed. That the published 1.7 came
+  from the 1.72-point five-hour figure is inferred, not confirmed.
+- Reason: v1 supports a weekly figure for one pass only, and records both
+  passes in the same five-hour window.
+
+**C-14: Tiny Capacity Lab Muse adapter, Gemini**
+
+- Superseded: weekly remaining moved from about 85.68% to about 84.2%.
+- Corrected, weekly: 85.68% to 85.13% remaining, 0.55 points (0.26 initial,
+  0.29 correction).
+- Corrected, five-hour: 3.15 points (1.92 initial, 1.24 correction). The parts
+  do not add exactly because of rounding.
+- Provider: these are Antigravity Gemini readings, because Antigravity did the
+  work. They are not Muse usage.
+- Reset boundaries: both passes show a five-hour reset of 2026-11-18T09:41:47Z
+  and a weekly reset of 2026-11-24T23:41:47Z.
+- Source: v1 lines 1408 to 1419, 1430 to 1431, 1484 to 1503, 1515 to 1516.
+- Status: superseded. Classification: observed.
+- Reason: the published endpoint does not match v1.
+
+### Quota windows and comparisons to avoid
+
+| Quota | Reset shown | Entries measured against it | Source and classification |
+| :--- | :--- | :--- | :--- |
+| Gemini weekly | 2026-11-20T22:52:22Z | #219; #220 before its weekly reset | v1 lines 501, 722; observed |
+| Gemini weekly | 2026-11-24T23:41:47Z | #220 after its weekly reset; both Tiny Capacity Lab adapters; LANRoster #12, #13, #41; governance audit; #221 phases 1 to 7 | v1 lines 955, 1290, 1430, 1887, 2104, 2371, 2682, 3461; observed |
+| Gemini weekly | 2026-11-28T23:02:21Z | #224 | v1 lines 4240, 4244; observed |
+| Gemini weekly | 2026-12-04T00:10:02Z | Issue #34, during the collaboration sprint | Unpublished working notes; reported |
+| Muse weekly | 2026-11-23T00:00:00Z | LANRoster #10, #11; #222 | v1 lines 1665, 1811, 3825; observed |
+| Muse weekly | 2026-11-30T00:00:00Z | Issue #34, during the collaboration sprint | Unpublished working notes; reported |
+| Fusion monthly | Nov 30 at 4:00 PM, time zone not recorded | All Fusion readings in this notebook | v1 ADR-0007 entries; observed |
+
+- **The Gemini weekly allowance can return to 100% before the reset shown.** v1
+  records this during #220 (lines 927 to 955), while the reset shown was
+  2026-11-20 and the five-hour window ended on 2026-11-18. A 100% baseline also
+  appears after #221 phase 7 (line 3694), ahead of the 2026-11-24 reset
+  (inferred from entry order and the 2026-11-22 five-hour reset in #223). The
+  cause is unknown.
+- **Do not subtract across these boundaries**: #220 weekly before and after its
+  reset; #221 five-hour during initial implementation; #221 phase 7 and its
+  later correction pass; #223 five-hour during the correction pass.
+- **No Gemini weekly reset is recorded for November 30.** The November 30
+  resets belong to Muse (weekly) and Fusion (monthly).
+- **Not recorded**: the exact Gemini weekly reset shown for #223 and for the
+  #221 correction pass after phase 7.
+
+### Unresolved readings
+
+**U-01: Gemini weekly remaining, late November**
+
+- Published: a final observed reading of about 2.6%, in the collaboration
+  sprint section.
+- Also recorded: 3.13%, then 1.48% after a reconnaissance task, at the start of
+  the Issue #35 session.
+- Source: this notebook; unpublished working notes.
+- Status: unresolved; all three readings are kept. Classification: reported.
+- Reason: exact times were not recorded, so the order of the 2.6% reading
+  relative to the other two is unknown.
+
+**U-02: Fusion credit movements with no recorded task**
+
+- 239.0 credits used after the #223 review, then 1,010.0 before an Issue #229
+  investigation: 771.0 credits.
+- 1,024.8 credits used after that investigation, then 1,069.8 before the next
+  recorded run: 45.0 credits.
+- Source: v1 line 4159 for 239.0; unpublished working notes for the rest.
+- Status: unresolved. Classification: 239.0 observed; other readings reported;
+  cause unknown.
+- Reason: no recorded task covers these intervals. The sprint section's remark
+  about Copilot code review gives no credit readings, so it does not establish
+  a cause.
+
+### Superseded statuses
+
+Checked against GitHub on 2026-12-26. Times are UTC. Classification: observed.
+
+| ID | Issue | Published status | Status now | Source |
+| :--- | :--- | :--- | :--- | :--- |
+| S-01 | Tiny Agent Lab #224 | Final merge pending | Closed as completed 2026-11-23T18:12:58Z | [Issue #224](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/issues/224), [PR #232](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/pull/232) |
+| S-02 | Tiny Agent Lab #35 | Next substantive v0.6.0 capability | Closed as completed 2026-11-29T23:33:24Z | [Issue #35](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/issues/35), [PR #259](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/pull/259) |
+| S-03 | Tiny Agent Lab #36 | Later observational tracing capability | Closed as completed 2026-12-02T08:04:25Z | [Issue #36](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/issues/36), [PR #273](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/pull/273) |
+| S-04 | Tiny Agent Lab #37 | Narrowed to work after #35 | Closed as completed 2026-11-30T04:38:41Z | [Issue #37](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/issues/37), [PR #260](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/pull/260) |
+
+Reason for S-01: v1 ended before the merge. Reason for S-02 through S-04: the
+issues closed after the sprint section was written.
+
 ## Durable findings
 
 ### Capacity measurement
@@ -106,6 +363,8 @@ The v1 notebook remains authoritative for raw historical checkpoints.
 | LANRoster #41 | Antigravity (Gemini 3.8 Flash Medium) | Bug diagnosis & markup repair | Accepted & merged | Inspect raw code points and UTF-8 bytes directly; terminal rendering can deceive both human and automated inspectors. |
 | Cross-repository GitHub governance audit | Antigravity (Gemini 3.8 Flash High); Human maintainer | Security & governance audit | Accepted (Audit matrix delivered) | Governance audits must be grounded in verified repository API evidence rather than generic boilerplate checklists. |
 
+*Status update 2026-12-26: Tiny Agent Lab #224 is closed and merged; see S-01 under Corrections and superseded statuses.*
+
 ## Consolidated task observations
 
 ### ADR-0007: Durable Task Continuations
@@ -114,6 +373,7 @@ The v1 notebook remains authoritative for raw historical checkpoints.
 - **Primary tools / roles**: GitHub Copilot Fusion (GPT-6 Luna, Fusion Standard) for drafting and revisions; Google Antigravity (Gemini 4 Argon High) for independent adversarial review; Human maintainer for live repository grounding.
 - **Reset boundary**: Tracked across Copilot monthly credit ledger (186.7 $\rightarrow$ 204.0 / 1,500 credits; monthly reset Nov 30 at 4:00 PM).
 - **Significant measured capacity**: Incremental credit usage: initial draft 10.0 credits (186.7 $\rightarrow$ 196.7), revision 5.1 credits (196.7 $\rightarrow$ 201.8), consistency correction 1.6 credits (201.8 $\rightarrow$ 203.4), acceptance recording 0.6 credits (203.4 $\rightarrow$ 204.0). Total consumption: 17.3 credits.
+  - *Superseded 2026-12-26: see C-11 under Corrections and superseded statuses.*
 - **Most important review finding**: Independent Argon review revealed that the initial Fusion draft drifted from repository reality, assuming an in-memory orchestrator, missing active Redis Lua persistence, and ignoring existing `TaskInput`/`StageArtifact` contracts. Human maintainer enforced line-by-line reconciliation against live code.
 - **Final verified outcome**: ADR-0007 accepted and recorded in the repository with complete architectural alignment to durable Redis Lua storage.
 - **Durable lesson**: Architecture decisions must be grounded in live repository state; independent cross-model review prevents formalizing non-existent abstractions.
@@ -142,7 +402,9 @@ The v1 notebook remains authoritative for raw historical checkpoints.
 - **Task objective**: Implement authenticated pull-claim, private `TaskAssignment`, detached assignment proof, fencing, root delegation grant, wake-up hints, acknowledgement, and authenticated artifact staging.
 - **Primary tools / roles**: Google Antigravity (Gemini High); Pyrefly static analysis; Human maintainer architecture review.
 - **Reset boundary**: Work spanned multiple five-hour windows. Window 1 consumed 16.62 percentage points; Window 2 consumed 11.45 percentage points; subsequent post-reset hardening consumed 46.36 percentage points of a fresh 5-hour window.
+  - *Superseded in part 2026-12-26: see C-12 under Corrections and superseded statuses.*
 - **Significant measured capacity**: Initial pass consumed 7.73 percentage points weekly; complete post-reset hardening segment consumed 13.96 percentage points weekly and 46.36 percentage points in the active 5-hour window.
+  - *Superseded in part 2026-12-26: see C-12 under Corrections and superseded statuses.*
 - **Most important review finding**: Human inspection detected critical security and lifecycle defects before commit: authority grants were incorrectly scoped to the root session rather than the individual assignment, fixed production secret defaults were present, and continuation versions lacked integer-only type contracts.
 - **Final verified outcome**: Feature branch hardened through focused correction passes, achieving assignment-scoped immutable grants, constant-time proof verification, and strict type safety before merge.
 - **Durable lesson**: Broad runtime security PRs cannot be validated in a single pass; human review of grant lifecycles and secret handling catches critical vulnerabilities that agent self-validation overlooks.
@@ -163,7 +425,9 @@ The v1 notebook remains authoritative for raw historical checkpoints.
 - **Task objective**: Implement atomic Research $\rightarrow$ Analysis delegation acceptance, claimable pending child generation, parent checkpointing and yielding, single-wave delegation grant consumption, and deterministic replay.
 - **Primary tools / roles**: Google Antigravity (Gemini 3.8 Flash High); independent reviewers: Muse Code (Spark 1.3 High) and Copilot Fusion (GPT-6 Luna Standard).
 - **Reset boundary**: Spanned pre-reset and post-reset 5-hour segments. Weekly capacity moved from 78.50% to 67.57% remaining (10.93 percentage points consumed).
+  - *Superseded 2026-12-26: see C-01 and C-02 under Corrections and superseded statuses.*
 - **Significant measured capacity**: Antigravity Gemini weekly: 10.93 percentage points consumed across 7 phases; 5-hour window 1: 26.41 percentage points; 5-hour window 2: 23.36 percentage points. Muse review: 19% 5h used, 4% weekly used. Fusion review: 2 review attempts (~20 credits).
+  - *Superseded 2026-12-26: see C-01, C-02, and C-03 under Corrections and superseded statuses.*
 - **Most important review finding**: Human maintainer mandated testing against real Redis 7 (DB 15), exposing Lua string-vs-int parsing errors that in-memory fakes passed. Muse review exposed duplicate-request idempotency gaps and unhandled resume timeouts; Fusion review identified race conditions in grant verification.
 - **Final verified outcome**: PR accepted and merged after 7 phases, real-Redis test execution, and full multi-reviewer remediation.
 - **Durable lesson**: In-memory test fakes mask Redis Lua type-coercion bugs; real infrastructure validation is required where acceptance depends on infrastructure-specific semantics not faithfully exercised by deterministic doubles.
@@ -183,7 +447,9 @@ The v1 notebook remains authoritative for raw historical checkpoints.
 - **Task objective**: Implement Analysis child task claim, authenticated and fenced completion, canonical TaskResult / TerminalOutcome consistency, Analysis runtime migration, replay safety, and real-Redis completion validation.
 - **Primary tools / roles**: Muse Code (muse-spark-1.3 High reasoning) for implementation; Copilot Fusion for independent adversarial review.
 - **Reset boundary**: Tracked across two Muse 5-hour windows. Initial implementation consumed 16 percentage points (0% $\rightarrow$ 16%) 5h and 6 percentage points weekly (15% $\rightarrow$ 21%); correction pass consumed 20 percentage points in a fresh 5h window.
+  - *Superseded 2026-12-26: see C-04 under Corrections and superseded statuses.*
 - **Significant measured capacity**: Muse: 16% + 20% across two 5-hour windows; Copilot Fusion: 2 adversarial review sessions.
+  - *Superseded 2026-12-26: see C-04 under Corrections and superseded statuses.*
 - **Most important review finding**: Fusion adversarial review identified race conditions in child completion notification and missing replay safety protections. Human review enforced authenticated completion fencing, canonical TaskResult / TerminalOutcome consistency, and real-Redis completion validation.
 - **Final verified outcome**: Implementation accepted after Muse completed Fusion-directed corrections and verified real-Redis integration.
 - **Durable lesson**: Independent reviewers using distinct tools and roles reduced single-reviewer confirmation risk and repeatedly identified non-overlapping defects in child completion and replay safety.
@@ -200,7 +466,9 @@ The v1 notebook remains authoritative for raw historical checkpoints.
 - **Task objective**: Close resumed Research continuation production-wiring gaps, implement governed continuation-context retrieval, add dedicated real-Redis tests, and validate timeout recovery.
 - **Primary tools / roles**: Google Antigravity (Gemini 3.8 Flash Medium); Copilot Fusion for PR-readiness review.
 - **Reset boundary**: Measured within single Antigravity Gemini window.
+  - *Superseded 2026-12-26: see C-05 under Corrections and superseded statuses.*
 - **Significant measured capacity**: Antigravity Gemini 5-hour consumption moderate (~8-12%); Fusion consumed 1 PR-readiness review run.
+  - *Superseded 2026-12-26: see C-05 under Corrections and superseded statuses.*
 - **Most important review finding**: Fusion review caught missing recovery logic for expired continuations and omitted telemetry attributes; Gemini implemented targeted corrections prior to staging.
 - **Final verified outcome**: Resumed Research continuation wiring verified fail-closed, real-Redis tests passed, and PR finalized.
 - **Durable lesson**: Resumption and continuation mechanisms must explicitly handle expiration and timeout recovery paths before production wiring is considered complete.
@@ -217,6 +485,7 @@ The v1 notebook remains authoritative for raw historical checkpoints.
 - **Significant measured capacity**: Gemini 5-hour consumed 0.64 percentage points; Muse review consumed 5% of 5-hour window and 1% of weekly allowance.
 - **Most important review finding**: Gemini identified missing pull-claim and delegation seams and absent 3-outcome orchestration tests. Muse issued "Accept with changes", establishing mandatory prerequisites for proposal replay and leakage scans.
 - **Final verified outcome**: v1 contains inspection and independent-review evidence for #224, but ends before the final merged #224 disposition. The final #224 outcome is post-archive evidence to be recorded later in v2 New chronological observations.
+  - *Status update 2026-12-26: closed and merged; see S-01 under Corrections and superseded statuses.*
 - **Durable lesson**: Read-only inspection passes consume minimal quota (<1% 5h) while providing high-leverage architectural clarity that prevents implementation waste.
 - **Raw evidence pointers**:
   - `### Issue #224 read-only architecture and test-gap inspection`
@@ -227,7 +496,9 @@ The v1 notebook remains authoritative for raw historical checkpoints.
 - **Task objective**: Implement bounded Experiment 0001 vertical slice: normalize structured Antigravity quota responses (`agy -p /usage --output-format json`) into Capacity Observation v1 immutable models.
 - **Primary tools / roles**: Google Antigravity (Gemini Medium); Human maintainer review.
 - **Reset boundary**: Gemini 5-hour reset occurred between initial pass and correction pass; initial pass consumed 1.72% in fresh 5h window, weekly remaining 86.53%.
+  - *Superseded in part 2026-12-26: see C-13 under Corrections and superseded statuses.*
 - **Significant measured capacity**: Gemini weekly consumed ~1.7 to 2.5 percentage points across initial pass and correction pass; query cost was 0 model tokens.
+  - *Superseded in part 2026-12-26: see C-13 under Corrections and superseded statuses.*
 - **Most important review finding**: Human review rejected bucket-prefix group ID inference, removed 4-decimal rounding (enforced exact floating-point arithmetic), eliminated dual return/raise error behavior (enforced fail-fast `AntigravityResponseError`), rejected naive datetimes, and eliminated speculative extraction of undocumented timestamps.
 - **Final verified outcome**: Adapter accepted and merged (PR #2); verified with 45 unit tests, ruff clean, and zero staged changes.
 - **Durable lesson**: Do not infer architectural semantics from provider formatting quirks (bucket prefixes); preserve exact provider arithmetic and fail closed on invalid provider output.
@@ -240,6 +511,7 @@ The v1 notebook remains authoritative for raw historical checkpoints.
 - **Task objective**: Implement second bounded Experiment 0001 vertical slice: normalize structured Muse Code responses (`muse usage --json`) into shared Capacity Observation v1 models.
 - **Primary tools / roles**: Google Antigravity (Gemini Medium); Human maintainer review.
 - **Reset boundary**: Gemini weekly remaining moved from ~85.68% to ~84.2%.
+  - *Superseded 2026-12-26: see C-14 under Corrections and superseded statuses.*
 - **Significant measured capacity**: Moderate Antigravity quota consumed across initial pass and correction pass; zero model tokens consumed by CLI queries.
 - **Most important review finding**: Human maintainer required generalizing `ProviderWindowValue` provenance (`used_percent` and `resets_at_ms` without fabricating `remaining_fraction`), normalizing reset timestamps to timezone-aware UTC datetimes across both adapters, field-aware epoch conversion error handling, and immutable defensive `MappingProxyType` metadata.
 - **Final verified outcome**: Muse adapter accepted; verified with 108 tests passing across Antigravity, Muse, and shared contract models.
@@ -254,6 +526,7 @@ The v1 notebook remains authoritative for raw historical checkpoints.
 - **Primary tools / roles**: Muse Code (Medium effort); Human maintainer review.
 - **Reset boundary**: Measured within Muse 5-hour window.
 - **Significant measured capacity**: Initial pass consumed 12% 5-hour used, 1% weekly used; correction pass consumed 10% 5-hour used, 1% weekly used.
+  - *Superseded 2026-12-26: see C-06 under Corrections and superseded statuses.*
 - **Most important review finding**: Human maintainer rejected unauthorized `ROADMAP.md` edits, caught accidental leakage of private local subnet/IP addresses in example markdown, and enforced strict localhost-only documentation.
 - **Final verified outcome**: Documentation aligned, privacy leaks remediated, and branch merged.
 - **Durable lesson**: Documentation tasks require strict privacy boundaries; language models readily leak real local environment details unless explicitly constrained.
@@ -267,6 +540,7 @@ The v1 notebook remains authoritative for raw historical checkpoints.
 - **Primary tools / roles**: Muse Code (muse-spark-1.3 Medium effort).
 - **Reset boundary**: Measured within single Muse 5-hour window.
 - **Significant measured capacity**: 5-hour window used: 11%; weekly window used: 2%.
+  - *Superseded 2026-12-26: see C-07 under Corrections and superseded statuses.*
 - **Most important review finding**: Human maintainer required pure tooling configuration without touching application scanning code, ensuring all tests run rootless in containerized CI.
 - **Final verified outcome**: Packaging and CI infrastructure accepted and merged; passing clean on GitHub Actions.
 - **Durable lesson**: Packaging and CI modernizations should be decoupled from application runtime changes to maintain clean auditability.
@@ -279,6 +553,7 @@ The v1 notebook remains authoritative for raw historical checkpoints.
 - **Primary tools / roles**: Google Antigravity (Gemini 3.8 Flash High reasoning).
 - **Reset boundary**: Single Gemini 5-hour window.
 - **Significant measured capacity**: Gemini 5-hour consumed 3.29 percentage points; weekly consumed 1.13 percentage points.
+  - *Superseded 2026-12-26: see C-08 under Corrections and superseded statuses.*
 - **Most important review finding**: Verified localhost-first binding and CLI options through unit tests without spawning live network-scanning processes.
 - **Final verified outcome**: Feature accepted and merged; verified secure default configuration.
 - **Durable lesson**: Security defaults must be fail-safe (localhost-first) and validated through automated unit tests without live network probing.
@@ -290,7 +565,9 @@ The v1 notebook remains authoritative for raw historical checkpoints.
 - **Task objective**: Define allowed subnet and scan-target policy (ADR 0001); obtain independent adversarial review and reconcile findings.
 - **Primary tools / roles**: Google Antigravity (Gemini 3.8 Flash High) for drafting and refinement; Muse Code (muse-neon-1.0 High) for independent review.
 - **Reset boundary**: Antigravity Gemini weekly moved from 81.06% to 79.52% (~1.53 percentage points consumed across 4 phases).
+  - *Superseded 2026-12-26: see C-09 under Corrections and superseded statuses.*
 - **Significant measured capacity**: Antigravity: 1.53 percentage points weekly; Muse Neon: 2 review passes.
+  - *Superseded 2026-12-26: see C-09 under Corrections and superseded statuses.*
 - **Most important review finding**: Independent Neon review issued "Reject with prejudice" on the initial ADR draft for failing to forbid public IPv4, allowing arbitrary subnet sizes (/8), and omitting carrier-grade NAT restrictions. Human maintainer directed full reconciliation: constrained subnets to RFC 1918 private /24-/16, banned public IPs, and required explicit interface binding. Neon review approved revised ADR.
 - **Final verified outcome**: ADR 0001 accepted and merged; established strict security envelope before scanning implementation.
 - **Durable lesson**: Adversarial security reviews with strict rejection criteria are invaluable for network tools; caught dangerous public-IP scanning vectors before code was written.
@@ -319,6 +596,7 @@ The v1 notebook remains authoritative for raw historical checkpoints.
 - **Primary tools / roles**: Google Antigravity (Gemini 3.8 Flash High reasoning); Human maintainer.
 - **Reset boundary**: Single Gemini 5-hour window.
 - **Significant measured capacity**: Gemini 5-hour consumed ~8.4 percentage points; weekly consumed ~2.4 percentage points across initial and correction passes.
+  - *Superseded 2026-12-26: see C-10 under Corrections and superseded statuses.*
 - **Most important review finding**: Initial pass generated generic recommendations based on unwarranted assumptions about deployment pipelines. Human correction pass grounded recommendations strictly in actual repository risk profiles and verified GitHub API configuration evidence.
 - **Final verified outcome**: Cross-repository governance audit matrix completed; established baseline policies without mutating remote configurations.
 - **Durable lesson**: Multi-repository governance audits must ground findings in repository-specific configuration evidence rather than generic boilerplate checklists.
@@ -479,9 +757,12 @@ Final repository outcome:
 - Issue #38 reconciled as completed by the newer validation sequence.
 - Issue #37 narrowed to post-#35 display of structured specialist
   contributions.
+  *Status update 2026-12-26: closed; see S-04.*
 - Issue #250 updated with final evidence and closed.
 - Issue #35 is now the next substantive v0.6.0 capability.
+  *Status update 2026-12-26: closed; see S-02.*
 - Issue #36 remains the later observational tracing capability.
+  *Status update 2026-12-26: closed; see S-03.*
 
 #### Integration findings
 
@@ -538,6 +819,7 @@ Late-window checkpoints:
   read-only plan.
 - Gemini weekly remaining: approximately 3% after Increment 3A implementation.
 - Final observed Gemini weekly remaining: approximately 2.6%.
+  *Note 2026-12-26: other readings exist and their order is unknown; see U-01.*
 - Gemini five-hour capacity remained materially higher than the weekly bucket,
   showing that the weekly allowance became the governing constraint.
 
