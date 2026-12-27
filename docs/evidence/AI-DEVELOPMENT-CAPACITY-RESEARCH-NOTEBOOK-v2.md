@@ -995,6 +995,147 @@ These are inferred from uncontrolled work. They do not rank providers.
 Open comparisons suggested by this period, none started: contributor mode on
 and off for the same task, and Muse Medium, High, and xhigh on one fixed review.
 
+### December 5, 2026: Issue #280 capacity and outcome
+
+Added 2026-12-26 from unpublished working notes. This entry covers capacity
+readings for Increments 5 and 6 of Tiny Agent Lab
+[Issue #280](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/issues/280),
+and the final outcome of the issue. The work kept the index of claimable tasks
+consistent with authoritative task state.
+
+**December coverage is incomplete.** This entry is not a December total. Other
+December work and readings are not included here.
+
+How to read it:
+
+- **Reported**: capacity readings, reset times, and tool verdicts from the
+  working notes. No raw provider output is kept in this repository.
+- **Observed**: issue, pull request, commit, and release records on GitHub,
+  checked on 2026-12-26. Test counts in those records are the maintainer's
+  statements and were not rerun.
+- **Calculated**: differences between two reported readings, kept in separate
+  tables. "Points" means percentage points.
+- **Unknown**: not recorded, and not estimated.
+- All times are UTC.
+
+#### Gemini 4 Hydrogen High, Increment 6
+
+Remaining capacity (reported). Each reading ends one step and starts the next:
+
+| Checkpoint | Weekly remaining | Five-hour remaining |
+| :--- | ---: | ---: |
+| Before reconnaissance | 71.17288112640381% | 62.04926371574402% |
+| After reconnaissance | 66.46800041198730% | 45.229747891426086% |
+| After guard implementation | 63.46799731254578% | 33.278852701187134% |
+| After closure tests | 58.56573581695557% | 12.827813625335693% |
+
+- Reset times recorded with all four readings (reported): weekly
+  2026-12-10T00:08:21Z, five-hour 2026-12-05T09:14:41Z.
+- The time of each reading is unknown.
+
+Movement (calculated). Both reset times are the same at every checkpoint:
+
+| Step | Weekly points | Five-hour points |
+| :--- | ---: | ---: |
+| Reconnaissance | 4.70 | 16.82 |
+| Guard implementation | 3.00 | 11.95 |
+| Closure tests | 4.90 | 20.45 |
+| All three steps | 12.61 | 49.22 |
+
+- Movements were calculated at full precision and then rounded.
+- Antigravity reports one shared Gemini pool. These are pool movements during
+  the work, not a proven cost of one model or task.
+- **Conflicting weekly reset times:** the Issue #34 readings above recorded a
+  weekly reset of 2026-12-04T00:10:02Z. The readings here recorded
+  2026-12-10T00:08:21Z. Both are kept as reported. The reason for the
+  difference is unknown, and nothing is subtracted between the two sets.
+
+#### Muse XHigh, independent reviews
+
+Used capacity (reported, whole percentages):
+
+| Review | Provider time | Current window used | Weekly used |
+| :--- | :--- | ---: | ---: |
+| Increment 5, before | 2026-12-05T06:27:25Z | 1% | 16% |
+| Increment 5, after | 2026-12-05T06:34:20Z | 1% | 16% |
+| Increment 6, before | 2026-12-05T07:38:26Z | 1% | 16% |
+| Increment 6, after | 2026-12-05T07:48:35Z | 2% | 16% |
+
+- Reset times recorded with all four readings (reported): current window
+  2026-12-05T08:31:31Z, weekly 2026-12-07T00:00:00Z.
+- Muse-reported work time: 5 minutes 21 seconds for Increment 5, and 8 minutes
+  26 seconds for Increment 6.
+
+Displayed movement (calculated):
+
+| Review | Current-window points | Weekly points |
+| :--- | ---: | ---: |
+| Increment 5 | 0 | 0 |
+| Increment 6 | 1 | 0 |
+
+- Muse reports whole percentages. An unchanged reading does not prove zero use,
+  and a one-point change does not measure the exact amount used.
+
+#### Copilot Fusion, Increment 5
+
+Account credits used in one monthly cycle (reported):
+
+| Checkpoint | Credits used |
+| :--- | ---: |
+| Before Increment 5 | 359.3 |
+| After the first, incomplete pass | 367.5 |
+| After the continuation | 485.3 |
+
+Movement (calculated):
+
+| Segment | Credits |
+| :--- | ---: |
+| First pass | 8.2 |
+| Continuation | 117.8 |
+| Observed segment | 126.0 |
+
+- The 126.0 credits are **account movement** between readings. They are not
+  proven billing for any prompt or session.
+- The times of these readings are unknown. The notes place all three after the
+  November 30 monthly reset, so they are not compared with earlier credit
+  readings.
+
+#### Outcome
+
+Observed on GitHub:
+
+| Event | Time (UTC) | Record |
+| :--- | :--- | :--- |
+| Increment 5 accepted by the maintainer | 2026-12-05T06:37:33Z | [Acceptance comment](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/issues/280#issuecomment-7433490320) |
+| Increment 6 accepted by the maintainer | 2026-12-05T07:59:01Z | [Acceptance comment](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/issues/280#issuecomment-7434535464) |
+| All seven increments merged | 2026-12-06T03:56:34Z | [PR #288](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/pull/288) |
+| Issue #280 closed as completed | 2026-12-06T03:56:35Z | [Issue #280](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/issues/280) |
+| v0.6.0 released | 2026-12-06T07:50:08Z | [Release](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/releases/tag/v0.6.0) |
+
+- CI and CodeQL passed on the final pull request commit.
+- Both acceptance comments record a Muse XHigh verdict of "approve with
+  non-blocking findings".
+- Muse could not rerun the Docker-backed tests for Increment 6. It reviewed the
+  test code and reran the replay and static checks.
+- PR #288 states that its default test suite had 3,142 passed, 1 skipped, and
+  277 deselected.
+- PR #288 states that Claude Code Opus 5.5 Medium implemented Increment 7, the
+  final increment. Its capacity use is unknown.
+- [Issue #281](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/issues/281),
+  which covers runtime activation of this index, was still open when checked.
+
+#### Interim statuses and conclusions superseded
+
+| Interim record in the notes | Superseded by |
+| :--- | :--- |
+| Fusion's first Increment 5 pass reported the work complete | Repository inspection found missing changes and tests; a continuation followed (reported) |
+| Fusion ended Increment 5 as "not ready" because one standalone encoding test was missing | Muse judged the existing real-Redis tests sufficient, and the maintainer accepted the increment on 2026-12-05 (observed) |
+| Issue #280 open, nothing pushed, no pull request | PR #288 merged and the issue closed on 2026-12-06 (observed) |
+| Increment 7 still required before v0.6.0 | Increment 7 merged in PR #288, and v0.6.0 released on 2026-12-06 (observed) |
+
+Gemini points, Muse points, and Fusion credits are different units and cover
+different work. This entry does not rank the tools.
+
 ## Archive and provenance
 
 - **Authoritative archive**: `AI-DEVELOPMENT-CAPACITY-RESEARCH-NOTEBOOK.md` (v1) remains the permanent, immutable, byte-for-byte authoritative chronological ledger of raw capacity measurements and task notes.
