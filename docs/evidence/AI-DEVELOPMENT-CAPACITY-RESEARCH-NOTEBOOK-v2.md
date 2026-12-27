@@ -1136,6 +1136,161 @@ Observed on GitHub:
 Gemini points, Muse points, and Fusion credits are different units and cover
 different work. This entry does not rank the tools.
 
+### December 6 to 26, 2026: capacity readings and coverage gaps
+
+Added 2026-12-26 from unpublished working notes. This entry adds 13 dated
+records, D01 to D13. It does not repeat or change the December 5 entry above.
+
+**December coverage is still incomplete.** No readings were found for December
+16 to 20 or December 22 to 25. Nothing is estimated for those dates.
+
+How to read it:
+
+- **Reported**: readings, reset times, and tool names from the working notes.
+  D01 to D12 were matched to command output pasted into chats at the time. D13
+  is a reported outcome with no raw quota record.
+- **Observed**: pull request records on GitHub, checked on 2026-12-26.
+- **Calculated**: differences between two reported readings, kept in a separate
+  table. "Points" means percentage points.
+- **Inferred**: the lessons at the end.
+- **Unknown**: not recorded, and not estimated.
+- Dates are conversation dates, not measurement times. Only D12 has a provider
+  time. Reset times are UTC.
+- Task descriptions are generalized.
+
+#### December 6 to 15: Gemini shared pool
+
+Remaining capacity, as reported fractions where 1 means 100%:
+
+| ID | Date | Weekly remaining | Five-hour remaining | Five-hour reset |
+| :--- | :--- | ---: | ---: | :--- |
+| D01 | December 6 | 0.9743909239768982 | 0.9275638461112976 | 2026-12-06T13:39:42Z |
+| D02 | December 9 or 10 | 0.9356493353843689 | 1.0 | 2026-12-10T07:20:49Z |
+| D03 | December 9 or 10 | 0.9188035726547241 | 0.9326171875 | 2026-12-10T07:22:03Z |
+| D04 | December 9 or 10 | 0.8787702918052673 | 0.8075962662696838 | 2026-12-10T07:22:03Z |
+| D05 | December 9 or 10 | 0.8053034543991089 | 0.51372891664505 | 2026-12-10T07:22:03Z |
+| D06 | December 10 | 0.680669903755188 | 1.0 | 2026-12-10T12:22:03Z |
+| D07 | December 10 | 0.651619553565979 | 0.8505537509918213 | 2026-12-10T12:22:03Z |
+| D08 | December 12 | 0.11150063574314117 | 0.5212624073028564 | 2026-12-12T05:54:54Z |
+| D09 | December 15 | 0.9434274435043335 | 0.7951307892799377 | 2026-12-15T11:10:45Z |
+
+- Weekly reset (reported): 2026-12-13T08:39:42Z for D01 to D08, and
+  2026-12-21T04:43:28Z for D09.
+- The notes name Hydrogen as the model in use for D02 to D09. D01 names only the
+  Gemini group.
+- **Conflicting weekly reset times:** the December 5 entry recorded a weekly
+  reset of 2026-12-10T00:08:21Z. D01 to D08 recorded 2026-12-13T08:39:42Z. Both
+  are kept as reported. The reason for the difference is unknown.
+
+#### December 21: Gemini shared pool, before and after one review
+
+Remaining capacity, as reported fractions:
+
+| ID | Checkpoint | Weekly remaining | Five-hour remaining | Five-hour reset |
+| :--- | :--- | ---: | ---: | :--- |
+| D10 | Before a Hydrogen review | 1.0 | 1.0 | 2026-12-21T12:17:01Z |
+| D11 | After the review | 0.9799666404724121 | 0.9498666524887085 | 2026-12-21T12:17:48Z |
+
+- Weekly reset (reported): 2026-12-28T04:43:28Z for both.
+- The five-hour reset times differ by 47 seconds, so no five-hour movement is
+  calculated.
+
+#### Calculated Gemini movements
+
+Each window is compared only where its own recorded reset time is the same:
+
+| Interval | Weekly points | Five-hour points |
+| :--- | ---: | ---: |
+| D01 to D02 | 3.87 | Not calculated |
+| D02 to D03 | 1.68 | Not calculated |
+| D03 to D04 | 4.00 | 12.50 |
+| D04 to D05 | 7.35 | 29.39 |
+| D05 to D06 | 12.46 | Not calculated |
+| D06 to D07 | 2.91 | 14.94 |
+| D07 to D08 | 54.01 | Not calculated |
+| D08 to D09 | Not calculated | Not calculated |
+| D09 to D10 | Not calculated | Not calculated |
+| D10 to D11 | 2.00 | Not calculated |
+
+- Movements were calculated at full precision and then rounded.
+- Antigravity reports one shared Gemini pool. These are pool movements, not
+  proven costs of one model or task.
+- No readings were kept between D07 and D08. The work behind that 54.01-point
+  movement is unknown.
+
+#### December 26: Muse and Gemini Helium
+
+Muse used capacity (reported, whole percentages):
+
+| ID | Provider time | Current window used | Weekly used | Current-window reset | Weekly reset |
+| :--- | :--- | ---: | ---: | :--- | :--- |
+| D12 | 2026-12-26T08:12:19Z | 1% | 4% | 2026-12-26T11:41:17Z | 2026-12-28T00:00:00Z |
+
+- The notes also say that weekly use rose from 3% to 4% across four background
+  review passes. The model was not fixed for those passes, and the 3% reading
+  has no recorded reset time. This is one total, not four measurements.
+
+Gemini Helium High pilot review, D13 (reported outcome):
+
+| Item | Reported value |
+| :--- | :--- |
+| Five-hour remaining, before and after | 100% and 99% |
+| Weekly remaining | Unknown |
+| Reset times | Unknown |
+| Elapsed time | 74.8 seconds |
+| Tokens | 42,047 |
+| File reads | 5 |
+| Retries | None |
+| Result | Four non-blocking risks; no new confirmed defect |
+
+- The model name came from the client and was not confirmed by the server.
+- No movement is calculated, because no reset times were recorded.
+
+#### Related engineering outcomes
+
+Observed in Tiny Agent Lab pull requests. The review verdicts are the pull
+request authors' statements. **None of these is matched to a reading above.**
+
+| Pull request | Merged (UTC) | Independent review recorded there |
+| :--- | :--- | :--- |
+| [#328](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/pull/328) | 2026-12-21T05:53:32Z | Muse Spark 1.3 XHigh: approve with non-blocking findings; one requested correction included |
+| [#344](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/pull/344) | 2026-12-26T07:10:39Z | Muse XHigh, on the design and each increment: approve with non-blocking findings |
+| [#346](https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/pull/346) | 2026-12-27T01:54:30Z | Gemini Helium High: revise the proposal, then approve the final change with non-blocking findings |
+
+The #346 record lists different findings from the D13 pilot, so the two are not
+treated as the same review.
+
+#### Coverage and gaps
+
+| Dates | Coverage |
+| :--- | :--- |
+| December 6 to 15 | Gemini readings on some dates only; no Muse readings |
+| December 16 to 20 | No readings found |
+| December 21 | One Gemini pair |
+| December 22 to 25 | No readings found |
+| December 26 | One Muse reading and one reported Helium outcome |
+
+No Claude Code or Copilot Fusion readings were found for December 6 to 26. That
+does not mean those tools were unused.
+
+#### Lessons from these records
+
+These are inferred from uncontrolled work. They do not rank providers.
+
+- **Compare reset times before subtracting.** Readings in one conversation had
+  different five-hour reset times, by 74 seconds for D02 and D03 and by 47
+  seconds for D10 and D11.
+- **Check each window separately.** Two readings can share a weekly reset but
+  not a five-hour reset.
+- **Do not turn pool movement into model cost.** A shared pool does not show
+  which model or task used it. A client-reported model name is also weaker
+  evidence than one confirmed by the server.
+- **Judge a review by its findings, not its quota movement.** The pull requests
+  above record corrections and accepted changes. The capacity readings show
+  neither.
+- **Take readings often enough to explain them.** The largest movement here fell
+  in an interval with no readings, so it cannot be explained.
+
 ## Archive and provenance
 
 - **Authoritative archive**: `AI-DEVELOPMENT-CAPACITY-RESEARCH-NOTEBOOK.md` (v1) remains the permanent, immutable, byte-for-byte authoritative chronological ledger of raw capacity measurements and task notes.
