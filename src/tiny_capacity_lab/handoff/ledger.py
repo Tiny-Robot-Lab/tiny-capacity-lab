@@ -201,20 +201,29 @@ class Ledger:
         experiment_id: str,
         *,
         clock: Callable[[], int] = _system_clock,
+        create: bool = True,
     ) -> None:
-        """`clock` returns epoch milliseconds. Ledger time never runs backwards."""
+        """`clock` returns epoch milliseconds. Ledger time never runs backwards.
+
+        With `create=False` the ledger and its lock file must already exist. Opening takes
+        the writer lock and does nothing else: no file is made, no table or trigger is added
+        and the stored experiment is not checked, so the caller checks the ledger before
+        using it. A missing lock file raises FileNotFoundError.
+        """
         schemas.EXPERIMENT_ID(experiment_id, "experiment_id")
         self.path = outside_work_tree(path)
         self.experiment_id = experiment_id
         self._clock = clock
-        self._lock = os.open(f"{self.path}.lock", os.O_RDWR | os.O_CREAT, 0o600)
+        self._create = create
+        flags = os.O_RDWR | (os.O_CREAT if create else 0)
+        self._lock = os.open(f"{self.path}.lock", flags, 0o600)
         try:
-            fcntl.flock(self._lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError as error:
-            os.close(self._lock)
-            raise LedgerInUse("the ledger already has a writer") from error
-        try:
-            self._initialize()
+            try:
+                fcntl.flock(self._lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError as error:
+                raise LedgerInUse("the ledger already has a writer") from error
+            if create:
+                self._initialize()
         except BaseException:
             os.close(self._lock)
             raise
@@ -236,7 +245,9 @@ class Ledger:
     def _connect(self) -> sqlite3.Connection:
         if self._lock < 0:
             raise RuntimeError("the ledger is closed")
-        db = sqlite3.connect(self.path, timeout=30, isolation_level=None)
+        # mode=rw never creates a file.
+        target = self.path if self._create else f"{self.path.as_uri()}?mode=rw"
+        db = sqlite3.connect(target, uri=not self._create, timeout=30, isolation_level=None)
         db.execute("PRAGMA synchronous=FULL")
         db.execute("PRAGMA recursive_triggers=ON")
         return db
