@@ -1,7 +1,8 @@
 # Experiment 0005: Shared MCP Handoff Transport
 
 - **Status:** Step 0 accepted as the governing planning document on 2026-12-27
-  (reported). Step 1, implementation and model runs are not authorized.
+  (reported). Decisions 1 and 16 approved and Step 1 accepted on 2026-12-27 (reported).
+  Later steps and model runs are not authorized.
 - **Drafted:** 2026-12-27 (US Pacific)
 - **Baseline:** `main` at `2ada69f`
 - **Tracks:** a primary transport comparison, and a separate secondary track on
@@ -34,6 +35,10 @@ dependencies, run tokens, model calls, configuration changes, commits, pushes, p
 requests or deployment. Storage, contract rules, the credential-rule exception, repair
 limits and other pending decisions need separate approval. The secondary track remains
 separate and is not approved for execution.
+
+The maintainer separately approved decisions 1 and 16 and the Step 1 implementation, and
+accepted the delivered Step 1 (reported; see [Step 1 acceptance](#step-1-acceptance)).
+That authorizes no later step, run token, MCP server or model call.
 
 ## Background
 
@@ -92,8 +97,10 @@ need its own definition and approval.
 
 ### Proposed contract
 
-Everything in this section is a proposal pending approval unless marked approved. It
-applies to both arms.
+Everything in this section is a proposal pending approval unless marked approved.
+Decision 16 (approved) covers serialization, IDs, supersession, attempts, size limits,
+the event chain, the evidence store, and stage and token times. Decision 1 (approved)
+covers storage. The section applies to both arms.
 
 #### Records
 
@@ -148,7 +155,8 @@ A `disposition_set` must cover every released finding exactly once and name no o
 - Only a human writes a `supersession`, and each one appends an event.
 - Records written by people or the supervisor may be replaced by a record of the same
   type and experiment. Agent-written records may only be voided, so nobody substitutes
-  their own text for an agent's.
+  their own text for an agent's. In Step 1, `run_grant` and `release` are void-only
+  (see [Step 1 acceptance](#step-1-acceptance)).
 - A replacement's identity envelope carries the superseded ID, which includes that
   record's hash, so identical content cannot collide with it.
 - A record can be superseded once, so history is a chain without forks.
@@ -186,7 +194,7 @@ and revoked grants. Another experiment's ID returns `not_found`.
 
 #### Size limits
 
-Proposed, pending approval: at most 64 findings per review; 4,096 UTF-8 bytes per
+Approved (decision 16): at most 64 findings per review; 4,096 UTF-8 bytes per
 agent-written text field; 262,144 bytes per record or submission; 1,048,576 bytes per
 export; and paths of at most 512 UTF-8 bytes, relative, with no `..` component. An
 over-limit submission is refused as a whole, with no records written. An over-limit
@@ -222,6 +230,7 @@ verification report lists the reference as `unverified`, and it does not count a
 verified provenance. A hash mismatch is a verification failure. The record itself is
 not changed. Agents cannot read the store or attach evidence, so the evidence text in a
 finding is reported, not verified. Nothing in the store is published by default.
+Step 1 does not build this store (see [Step 1 acceptance](#step-1-acceptance)).
 
 #### Visibility
 
@@ -292,9 +301,10 @@ argument.
 - **Entropy and binding:** at least 256 random bits, one role in one run, never reused.
 - **States:** issued, active, then closed, expired or revoked. No state returns to
   active, including after a restart.
-- **Lifetime:** proposed stage time limit of 20 minutes, covering every invocation in
-  the stage, and grant lifetime of 30 minutes. A late repair is recorded as
-  expired and gets no extension. A new run needs separate approval.
+- **Lifetime:** stage time limit of 20 minutes, covering every invocation in the
+  stage, and grant lifetime of 30 minutes (times approved, decision 16; run tokens stay
+  pending, decision 4). A late repair is recorded as expired and gets no extension. A
+  new run needs separate approval.
 - **Validation:** every call checks token, scope, state and expiry. Hiding an operation
   from a tool list is not a control.
 - **Revocation:** on stage close, supersession, isolation breach or suspected exposure.
@@ -310,7 +320,7 @@ have the same role, release, attempt and time rules.
 
 #### Storage and server placement
 
-The proposed prototype stores records in SQLite outside the repository.
+The prototype stores records in SQLite outside the repository (approved, decision 1).
 
 **Hypothesis, unverified:** each CLI, confined to a sandbox that denies the ledger, can
 use a server that the supervisor runs outside that sandbox, over a loopback port, and
@@ -812,6 +822,22 @@ Each step also needs its own approval. Step 1 checks grant rules by grant ID; to
 arrive in step 3. The secondary track has no authorized step beyond this description.
 After step 6, a separate plan for its records, pilot size and runs would need approval.
 
+### Step 1 acceptance
+
+The maintainer accepted Step 1 on 2026-12-27 (reported) and ratified how the delivered
+code applies this plan:
+
+1. A conflicting resubmission after acceptance returns `conflict`, writes no record and
+   leaves the accepted submission unchanged. As the attempt rule states, it counts as an
+   attempt, to a maximum of two. A matching resubmission uses none. A count of two
+   therefore does not by itself show that a submission was repaired; event order does.
+2. A human-written `run_grant` or `release` can be voided but not replaced.
+3. `evidence_ref` stays hash-only, with a reader hook for verification. The private
+   evidence store is separate pending work, and preflight part 1 needs it.
+
+Other implementation choices are noted at the top of
+`src/tiny_capacity_lab/handoff/ledger.py`.
+
 ## Unresolved decisions
 
 Items are pending unless marked approved. A proposal is not an approval, and neither a
@@ -819,7 +845,7 @@ proposal nor an approved design direction grants authority to execute anything.
 
 | # | Decision | Proposal |
 |---|---|---|
-| 1 | Storage | SQLite with deterministic export |
+| 1 | Storage: **approved** | SQLite with deterministic export |
 | 2 | Server placement | Outside the sandbox on a loopback port, subject to preflight |
 | 3 | Dependency | Official Python MCP SDK, pinned and optional |
 | 4 | **Credential-rule exception** for run tokens (PENDING) | Experiment 0005 run tokens only, 30 minutes at most, ending at step 6 or abandonment; provider credentials stay untouched |
@@ -834,7 +860,7 @@ proposal nor an approved design direction grants authority to execute anything.
 | 13 | Secondary pilot | After the primary track; start with cross-task for one agent |
 | 14 | Making transfer attributable | A requirement that only the reviewer's criteria contain, with an independent leakage check |
 | 15 | Seeded compliance measure | Leave out of the first experiment |
-| 16 | Contract rules: serialization, IDs, supersession, attempts, size limits, event chain, evidence store, stage and token times | As written above |
+| 16 | Contract rules: serialization, IDs, supersession, attempts, size limits, event chain, evidence store, stage and token times: **approved** | As written above |
 | 17 | Call ceilings and harness retries: **approved**. **Minimum comparable pairs** (PENDING) | Approved: 50 total (Claude 6, Muse 16, Gemini 22, shared 4), 29 planned, 48 at maximum, no harness retries. Proposed: two pairs |
 | 18 | Two-turn implementer stage: **approved**. **Repair limits** (PENDING) | One record-only repair invocation per stage; no code turn if a record is still not accepted |
 | 19 | Implementer stage after a missing review: **approved** | Runs with `review_status: missing`; the failure counts against that arm and all six outcomes are reported |
