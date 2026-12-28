@@ -1,7 +1,8 @@
-"""Experiment 0005 Step 1: handoff contract and append-only ledger.
+"""Experiment 0005: handoff contract, append-only ledger, human commands and file transport.
 
-See `docs/experiments/EXPERIMENT-0005.md`. This package has no transport, tokens,
-command-line interface or model calls.
+The contract and ledger are Step 1. Step 2 adds the commands, run as
+`python -m tiny_capacity_lab.handoff`, and file transport. See
+`docs/experiments/EXPERIMENT-0005.md`. There is no MCP server, run token or model call.
 """
 
 from tiny_capacity_lab.handoff.canonical import canonical_bytes, new_run_id

@@ -2,7 +2,8 @@
 
 - **Status:** Step 0 accepted as the governing planning document on 2026-12-27
   (reported). Decisions 1 and 16 approved and Step 1 accepted on 2026-12-27 (reported).
-  Later steps and model runs are not authorized.
+  Decision 18 approved, Step 2 implementation authorized and Step 2 accepted on
+  2026-12-28 (reported). Step 3, later steps and model runs are not authorized.
 - **Drafted:** 2026-12-27 (US Pacific)
 - **Baseline:** `main` at `2ada69f`
 - **Tracks:** a primary transport comparison, and a separate secondary track on
@@ -39,6 +40,12 @@ separate and is not approved for execution.
 The maintainer separately approved decisions 1 and 16 and the Step 1 implementation, and
 accepted the delivered Step 1 (reported; see [Step 1 acceptance](#step-1-acceptance)).
 That authorizes no later step, run token, MCP server or model call.
+
+On 2026-12-28 the maintainer approved decision 18 and the choices listed under
+[Step 2 choices and behavior](#step-2-choices-and-behavior), and authorized the Step 2
+implementation (reported). The maintainer accepted the delivered Step 2 on the same day,
+after independent closure review (reported; see [Step 2 acceptance](#step-2-acceptance)).
+That authorizes no Step 3 work, run token, MCP server or model call.
 
 ## Background
 
@@ -365,12 +372,15 @@ boundary by itself.
 3. **Code turn.** The same session resumes and implements according to its accepted
    dispositions. It submits no records.
 
-If a record is still not accepted after its repair, the code turn does not run, and
-holdouts run on the unchanged patch (proposed).
+If a record is still not accepted after its repair, the code turn does not run
+(approved, decision 18), and holdouts run on the unchanged patch (proposed).
 
 **Repair-turn parity**
 
-**PENDING MAINTAINER DECISION: repair limits.** The proposed rule:
+**Approved (decision 18, reported):** one record-only repair per stage, no code turn
+unless the acknowledgment and the disposition set are both accepted, and the failed
+first attempt is retained. Step 2 applies the record side of the rule below to files.
+The parts about invocations, sessions and prompts have not been exercised.
 
 - Each submission type gets a first attempt and at most one repair, whether the record
   was refused or missing. A missing record counts as a failed first attempt.
@@ -838,6 +848,157 @@ code applies this plan:
 Other implementation choices are noted at the top of
 `src/tiny_capacity_lab/handoff/ledger.py`.
 
+### Step 2 acceptance
+
+The maintainer accepted Step 2 on 2026-12-28 (reported), after a closure review by Muse
+at XHigh effort returned "approve with non-blocking findings" (reported). Those findings
+are not reproduced here. The acceptance:
+
+1. Ratifies the seven
+   [operational choices](#operational-choices-not-covered-above), including the later
+   corrections to release, checkpoint placement and refused stage entries.
+2. Covers decision 18 as approved: one record-only repair per stage, no code turn unless
+   the acknowledgment and the disposition set are both accepted, and the failed first
+   attempt retained. **The code-turn gate is procedural.** `ingest` reports
+   `gate: failed` and exits 1, but Step 2 runs no agent and cannot stop a code turn. The
+   operator or a later launcher has to withhold it, and keep the repair record-only.
+3. Accepts these residual limits of the four closure findings:
+   - **M1, release pairing:** nothing records which review run belongs to which
+     implementer run. Typing the review run ID is a human check, and an ID copied from
+     the screen without checking it still binds the wrong review.
+   - **M2, refused stage entries:** the note is outside the ledger, so its events and
+     exports show an ordinary `record_missing`. The note is lost with the held folder,
+     and an entry removed before any command reads the stage leaves none.
+   - **M3, checkpoint placement:** the ledger may sit under the checkpoint's folder.
+     Both are on one disk under one user, which is not separate custody.
+   - **M4, export permissions:** only the `export` command sets the modes. A direct
+     library call follows the caller's umask.
+
+It does not decide how the Step 3 server shares the writer lock, and authorizes no
+Step 3 work, run token, MCP server or model call.
+
+**Verification provenance.** The two results below come from different runs and are not
+interchangeable.
+
+| Source | Result | Classification |
+|---|---|---|
+| Implementer (Claude Sonnet), Python 3.14.8 on macOS | 666 tests passed, including the four pseudo-terminal (PTY) tests. Ruff, formatting and diff checks passed. An end-to-end rehearsal passed on Python 3.14.8 and 3.12.16. Each of 48 protections was removed in turn and a test failed every time | Observed by the implementer. Not an independent review |
+| Muse XHigh closure review | 662 tests passed. The other four, the PTY tests, failed because of its environment | Reported by the maintainer |
+
+Muse's run does not verify the PTY tests or the 48 removal checks. The rehearsal script
+and the removal script were temporary and are not in this repository, so those two
+results cannot be reproduced from it. The repository has no CI or code scanning
+configured (observed on 2026-12-28).
+
+### Step 2 choices and behavior
+
+Step 2 is implemented and [accepted](#step-2-acceptance). An independent review first
+returned "revise before acceptance", and a review of those corrections raised four
+further findings, M1 to M4 (reported). Both sets were corrected before acceptance.
+
+#### Approved choices
+
+The maintainer approved these (reported). The letters are those used in review.
+
+| Choice | Approved | Limit |
+|---|---|---|
+| 18 | One record-only repair per stage; no code turn unless the acknowledgment and dispositions are accepted; the failed first attempt is retained | Step 2 runs no agent. The records gate reports failure; the operator or a later launcher has to withhold the code turn and keep the repair record-only |
+| C | The commands require a freeze before any grant, and add or replace no handoff after it | The library still permits both |
+| D | A damaged ledger refuses every write, revocation included | Stop the processes; a grant expires after 30 minutes at most |
+| E | The implementer is given the view hash in `view.sha256`; Step 1 is unchanged | It shows the agent received the hash, not that it read the view |
+| F | Ingestion takes exact bytes and refuses code fences and extra text | None |
+| G | Usage is reported, and no new grant is issued once the full export is over 512 KiB (524,288 bytes is still allowed). The 1 MiB cap stays | **Residual risk:** a submission under an existing grant, or a record a person adds, can still pass 1 MiB. The ledger is append-only, so no full export could then be written |
+| H | The 20-minute stage limit is reported only; the 30-minute grant expiry applies | Ingestion happens after the agent finishes, so operator delay counts |
+| I | Irreversible commands need a word typed at a terminal, with no noninteractive bypass. The maintainer added freeze to the list | Covers freeze, release, revoke, void, supersede and close-experiment. For release the word is the review run ID. Grant, close and ingest also cannot be undone and do not ask. A program that drives a terminal, or calls the Python code, is not stopped |
+| J | Submitted files are kept as private working copies outside the stage folders | No verified evidence custody. A file over the limit is kept only up to one byte past it; unexpected files are left in place, not copied |
+
+**Undecided (B):** how the Step 3 server shares the writer lock with human commands.
+
+#### View hash
+
+`view.sha256` is the SHA-256 of the `handoff.json` bytes as exactly 64 lowercase
+hexadecimal ASCII characters: 64 bytes, with no newline, prefix or other byte. Only the
+implementer's stage has it. Any later transport must give the implementer the same
+value for the same view, without changing the view bytes.
+
+#### Staging reads and transport parity
+
+The `stage` command reads through the ledger, so it appends audit events:
+`get_handoff` for a reviewer, and `get_handoff` then `get_findings` for an implementer.
+Running it again for a staged grant reads nothing. In arm M, events would instead come
+from the agent's own calls, any number of them, including none. Therefore:
+
+- A read event in arm F shows that views were staged, not that the agent opened them.
+  The "delivered" measure needs the CLI's tool logs in arm F.
+- Read events, their times and their count are not comparable between arms.
+- A full export can show which arm ran. The scoring export holds no events.
+- Staged files stay on disk after a grant closes, expires or is revoked, and a
+  reviewer's view stays after its review is accepted. The ledger's access rules by
+  state cover its own reads, not these files. Removing access is the sandbox's job or
+  a later launcher's, and is not built.
+
+#### Stage and held folders
+
+Stage folders are siblings under one root. **An agent that can list or read that root
+can see another role's view**, including review criteria or implementer notes.
+Preflight part 1 has to deny it, or each stage needs its own root. The held folder, the
+ledger and the checkpoints must also be outside what an agent can read. Every read from
+the held folder is bounded and refuses links, pipes and other non-regular files. Held
+copies are not hashed.
+
+#### Refused stage entries
+
+A link, pipe, folder or other wrong thing in place of a stage folder's files or folders,
+or an altered view, refuses the whole step. Nothing is submitted or recorded and no
+attempt is used. Before refusing, the command notes the fixed entry name, the kind of
+problem and the step in `incidents.json` in the held folder, with nothing read from the
+entry. Each distinct note is kept once, so the file stays small. Later ingest results for
+that stage carry the notes and a warning, so a record that is missing after a cleanup
+does not pass for an ordinary omission.
+
+**Limit:** the note is outside the ledger. After a cleanup and rerun, the ledger's events
+and exports show an ordinary `record_missing`. Whoever records or scores a run has to
+read the ingest results. Recording incidents in the ledger would change ledger behavior
+and needs approval. The note is lost if the held folder is removed.
+
+#### Closing the experiment with expired stages
+
+`close-experiment` refuses while a grant is issued or active. A grant past its expiry is
+neither, so it does not block the close, even if it was never closed and its records
+were neither submitted nor recorded as missing. The close records nothing for them: no
+attempt and no `record_missing` event, and none can be added once a grant has expired.
+After the close no record is added, but refused calls and receipt lookups still append
+events, so the head can move past the one saved at close. That saved head still
+verifies at its sequence number. This is how the delivered code behaves; changing it
+would need a decision.
+
+#### Operational choices not covered above
+
+The maintainer ratified these seven with Step 2 on 2026-12-28 (reported), including the
+later corrections in the `release`, checkpoint and record-file rows. The limits still
+stand.
+
+| Choice | Related approval | Unresolved limit |
+|---|---|---|
+| `freeze` needs at least one live handoff | C covers ordering, I the confirmation | It does not check that every task has a handoff, and cannot be undone |
+| `release` needs a reviewer grant for the review run, unless `--no-review-stage`. It is confirmed by typing the review run ID, which the prompt does not show back, beside a list of every reviewer run of the handoff | I covers the typed word | **Nothing records which review run belongs to which implementer run.** An operator who copies the ID from the command line or the list, without checking their own record, can still bind the wrong one. A machine check would need a new record or field. The implementer run ID is not checked, and the flag is accepted when a grant exists |
+| `close` needs every record of an active stage to be accepted or to have used an attempt | The attempt rule records a missing type before a stage closes | An expired grant can be closed with nothing recorded, and `revoke` has no such check |
+| `close-experiment` refuses issued or active grants | None | Expired grants do not block it (above) |
+| The checkpoint file is nowhere under the ledger's directory | None | The ledger may still sit under the checkpoint's folder. Same disk and user: this is not separate custody |
+| A link, pipe or folder in place of a record file stops the whole ingest | F covers content only | Nothing is recorded and no attempt is used. It is noted outside the ledger only ([Refused stage entries](#refused-stage-entries)) |
+| Repair instructions are `in/repair.json`: canonical JSON with `errors` (`submission_type`, `code`, `detail`) and `missing` (types) | Decision 18, and the rule that both arms get the same error object | The format is new, and a later transport would have to match it. After an interrupted ingest is rerun, `detail` is empty |
+
+#### Interrupted commands
+
+- The export command creates the export folder as 0700 and its files as 0600, whatever
+  the caller's umask. Calling the library directly does not.
+- An export is built in `<destination>.partial` and renamed once every file is written.
+  A failed export removes that folder. A killed one can leave it, holding private
+  records, and the next export to the same destination is refused. Check that no export
+  is running, delete the `.partial` folder and export again. It is never a valid export.
+- A crash during `init`, between creating a stage folder and recording it, or partway
+  through a checkpoint line leaves a state that the commands refuse and cannot repair.
+
 ## Unresolved decisions
 
 Items are pending unless marked approved. A proposal is not an approval, and neither a
@@ -862,5 +1023,5 @@ proposal nor an approved design direction grants authority to execute anything.
 | 15 | Seeded compliance measure | Leave out of the first experiment |
 | 16 | Contract rules: serialization, IDs, supersession, attempts, size limits, event chain, evidence store, stage and token times: **approved** | As written above |
 | 17 | Call ceilings and harness retries: **approved**. **Minimum comparable pairs** (PENDING) | Approved: 50 total (Claude 6, Muse 16, Gemini 22, shared 4), 29 planned, 48 at maximum, no harness retries. Proposed: two pairs |
-| 18 | Two-turn implementer stage: **approved**. **Repair limits** (PENDING) | One record-only repair invocation per stage; no code turn if a record is still not accepted |
+| 18 | Two-turn implementer stage and repair limits: **approved** | One record-only repair invocation per stage; no code turn unless both implementer records are accepted; the failed first attempt is retained |
 | 19 | Implementer stage after a missing review: **approved** | Runs with `review_status: missing`; the failure counts against that arm and all six outcomes are reported |
