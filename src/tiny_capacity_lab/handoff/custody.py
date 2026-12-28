@@ -1,9 +1,10 @@
 """Custody of one ledger between human commands (Experiment 0005 Step 2).
 
-`Ledger` creates a missing file, and restores missing tables and triggers when it opens one.
-`verify` cannot see a removal that no saved head covers. So every command first checks the
-existing file without creating anything, then takes the writer lock, verifies the ledger
-against the heads saved outside it, runs, and saves the new head before releasing the lock.
+By default `Ledger` creates a missing file, and restores missing tables and triggers when it
+opens one. `verify` cannot see a removal that no saved head covers. So every command but
+`init` takes the writer lock of the existing ledger without creating or repairing anything,
+then checks the file, verifies the ledger against the heads saved outside it, runs, and saves
+the new head before releasing the lock.
 
 A ledger that fails any check is refused for every operation, revocation included. SQLite's
 own recovery of an interrupted transaction can still happen when the file is read.
@@ -135,14 +136,22 @@ def _new_ledger_schema() -> frozenset[tuple]:
             db.close()
 
 
-def inspect_ledger(places: Places) -> None:
-    """Check that the ledger exists and is whole, without creating or repairing anything."""
+def _ledger_status(places: Places) -> os.stat_result | None:
+    """None if nothing is at the ledger's path. Anything but a regular file is refused."""
     try:
         info = os.lstat(places.ledger)
     except FileNotFoundError:
-        raise CustodyError("ledger: the file is missing") from None
+        return None
     if not stat.S_ISREG(info.st_mode):
         raise CustodyError("ledger: not a regular file")
+    return info
+
+
+def inspect_ledger(places: Places) -> None:
+    """Check that the ledger exists and is whole, without creating or repairing anything."""
+    info = _ledger_status(places)
+    if info is None:
+        raise CustodyError("ledger: the file is missing")
     if info.st_size == 0:
         raise CustodyError("ledger: the file is empty")
     expected = _new_ledger_schema()
@@ -221,6 +230,19 @@ def initialize(places: Places, *, clock: Callable[[], int]) -> None:
         _write_checkpoint(places, GENESIS, "init", os.O_CREAT | os.O_EXCL)
 
 
+def _lock_existing(places: Places, clock: Callable[[], int]) -> Ledger:
+    """Take the writer lock of an existing ledger, creating no file.
+
+    A held lock raises LedgerInUse, whatever state the ledger is in.
+    """
+    _ledger_status(places)  # a path that is not a regular file is refused without the lock
+    try:
+        return Ledger(places.ledger, places.experiment_id, clock=clock, create=False)
+    except FileNotFoundError:
+        absent = "file" if _ledger_status(places) is None else "lock file"
+        raise CustodyError(f"ledger: the {absent} is missing") from None
+
+
 @contextmanager
 def opened(
     places: Places, command: str, *, clock: Callable[[], int]
@@ -230,8 +252,8 @@ def opened(
     The head is saved on the way out, also after a refusal, which adds an event too. A ledger
     ahead of its last checkpoint is accepted; one that does not reach it is not.
     """
-    inspect_ledger(places)
-    with Ledger(places.ledger, places.experiment_id, clock=clock) as ledger:
+    with _lock_existing(places, clock) as ledger:
+        inspect_ledger(places)
         saved = read_checkpoints(places)
         try:
             # The first checkpoint names no event.
