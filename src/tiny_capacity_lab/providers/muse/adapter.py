@@ -24,6 +24,13 @@ from tiny_capacity_lab.providers.muse.errors import (
 SUPPORTED_SCHEMA_VERSION = 1
 
 
+def _describe_number(value: int | float) -> str:
+    """Format a number for an error message without hitting the int-to-str digit limit."""
+    if isinstance(value, int) and value.bit_length() > 64:
+        return "a huge integer"
+    return str(value)
+
+
 def _epoch_ms_to_datetime(ms: int, field_name: str) -> datetime:
     try:
         seconds, milliseconds = divmod(ms, 1000)
@@ -32,7 +39,8 @@ def _epoch_ms_to_datetime(ms: int, field_name: str) -> datetime:
         )
     except (OverflowError, OSError, ValueError) as exc:
         raise MuseValueError(
-            f"Malformed or out-of-range epoch millisecond timestamp in '{field_name}': {ms}"
+            f"Malformed or out-of-range epoch millisecond timestamp in '{field_name}': "
+            f"{_describe_number(ms)}"
         ) from exc
 
 
@@ -41,13 +49,15 @@ def _validate_used_percent(val: Any, window_name: str) -> float:
         raise MuseValueError(
             f"allowance.{window_name}.usedPercent must be numeric, got {type(val).__name__}"
         )
-    if math.isnan(val) or math.isinf(val):
+    # Only floats can be NaN or infinite; math.isnan() overflows on huge ints
+    if isinstance(val, float) and (math.isnan(val) or math.isinf(val)):
         raise MuseValueError(
             f"allowance.{window_name}.usedPercent must be finite, got {val}"
         )
     if not (0.0 <= val <= 100.0):
         raise MuseValueError(
-            f"allowance.{window_name}.usedPercent must be between 0 and 100 inclusive, got {val}"
+            f"allowance.{window_name}.usedPercent must be between 0 and 100 inclusive, "
+            f"got {_describe_number(val)}"
         )
     return float(val)
 
@@ -56,7 +66,7 @@ def _validate_epoch_ms(val: Any, field_name: str) -> int:
     if isinstance(val, bool) or not isinstance(val, int):
         raise MuseValueError(f"{field_name} must be an integer, got {type(val).__name__}")
     if val < 0:
-        raise MuseValueError(f"{field_name} must be non-negative, got {val}")
+        raise MuseValueError(f"{field_name} must be non-negative, got {_describe_number(val)}")
     return val
 
 
@@ -83,6 +93,12 @@ def parse_muse_response(
             data = json.loads(payload)
         except json.JSONDecodeError as exc:
             raise MuseParseError(f"Malformed JSON payload: {exc}") from exc
+        except UnicodeDecodeError:
+            # A ValueError subclass; undecodable bytes are deliberately not converted here.
+            raise
+        except ValueError as exc:
+            # An integer literal longer than the interpreter's int-to-str digit limit.
+            raise MuseParseError(f"Unparseable JSON payload: {exc}") from exc
     elif isinstance(payload, Mapping):
         data = payload
     else:
@@ -120,7 +136,8 @@ def parse_muse_response(
         )
     if schema_version != SUPPORTED_SCHEMA_VERSION:
         raise MuseSchemaError(
-            f"Unsupported schemaVersion: {schema_version}, expected {SUPPORTED_SCHEMA_VERSION}"
+            f"Unsupported schemaVersion: {_describe_number(schema_version)}, "
+            f"expected {SUPPORTED_SCHEMA_VERSION}"
         )
 
     # Require top-level allowance
@@ -239,16 +256,20 @@ def parse_muse_response(
     if "tier" in allowance and allowance["tier"] is not None:
         tier_val = allowance["tier"]
         if not isinstance(tier_val, str) or not tier_val.strip():
+            described = repr(tier_val) if isinstance(tier_val, str) else type(tier_val).__name__
             raise MuseSchemaError(
-                f"Field 'allowance.tier' must be a non-empty string, got {tier_val!r}"
+                f"Field 'allowance.tier' must be a non-empty string, got {described}"
             )
         meta_dict["tier"] = tier_val
 
     if "source" in allowance and allowance["source"] is not None:
         source_val = allowance["source"]
         if not isinstance(source_val, str) or not source_val.strip():
+            described = (
+                repr(source_val) if isinstance(source_val, str) else type(source_val).__name__
+            )
             raise MuseSchemaError(
-                f"Field 'allowance.source' must be a non-empty string, got {source_val!r}"
+                f"Field 'allowance.source' must be a non-empty string, got {described}"
             )
         meta_dict["source"] = source_val
 

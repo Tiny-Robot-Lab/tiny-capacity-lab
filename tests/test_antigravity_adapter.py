@@ -524,3 +524,80 @@ def test_does_not_parse_or_require_response_text():
     assert obs.reason is None
     assert obs.hint is None
     assert obs.provider_observed_at is None
+
+
+def single_bucket_payload(**bucket_fields) -> dict:
+    bucket = {"window": "weekly", "remaining_fraction": 0.5, **bucket_fields}
+    return {
+        "status": "SUCCESS",
+        "command": {
+            "name": "usage",
+            "data": {"groups": [{"name": "Synthetic Group", "buckets": [bucket]}]},
+        },
+    }
+
+
+# Explicit ids: pytest cannot stringify ints beyond the digit limit
+HUGE_INTEGERS = [10**400, -(10**400), 10**5000, -(10**5000)]
+HUGE_INTEGER_IDS = ["over-float", "negative-over-float", "over-limit", "negative-over-limit"]
+
+
+@pytest.mark.parametrize("huge", HUGE_INTEGERS, ids=HUGE_INTEGER_IDS)
+@pytest.mark.parametrize(
+    "field,expected_err,err_match",
+    [
+        ("remaining_fraction", AntigravityValueError, "between 0 and 1 inclusive"),
+        ("id", AntigravitySchemaError, "Bucket 'id' must be a non-empty string or null"),
+    ],
+)
+def test_huge_integer_fields(field, expected_err, err_match, huge):
+    with pytest.raises(expected_err, match=err_match):
+        parse_antigravity_response(single_bucket_payload(**{field: huge}))
+
+
+@pytest.mark.parametrize("as_bytes", [False, True], ids=["str", "bytes"])
+@pytest.mark.parametrize("sign", ["", "-"], ids=["positive", "negative"])
+def test_json_integer_literal_over_digit_limit(sign, as_bytes):
+    text = '{"status": ' + sign + "1" * 5000 + "}"
+    with pytest.raises(AntigravityParseError) as exc_info:
+        parse_antigravity_response(text.encode() if as_bytes else text)
+
+    assert type(exc_info.value) is AntigravityParseError
+    assert type(exc_info.value.__cause__) is ValueError
+
+
+@pytest.mark.parametrize(
+    "reset_time",
+    ["0001-01-01T00:00:00+00:01", "9999-12-31T23:59:59-00:01"],
+)
+def test_reset_time_overflowing_utc_conversion(reset_time):
+    with pytest.raises(AntigravityValueError, match="out of range after UTC") as exc_info:
+        parse_antigravity_response(single_bucket_payload(reset_time=reset_time))
+
+    assert isinstance(exc_info.value.__cause__, OverflowError)
+
+
+@pytest.mark.parametrize(
+    "reset_time,expected",
+    [
+        ("0001-01-01T00:00:00Z", datetime(1, 1, 1, tzinfo=timezone.utc)),
+        ("0001-01-01T01:00:00+01:00", datetime(1, 1, 1, tzinfo=timezone.utc)),
+        (
+            "9999-12-31T23:59:59.999999Z",
+            datetime(9999, 12, 31, 23, 59, 59, 999999, tzinfo=timezone.utc),
+        ),
+        (
+            "9999-12-31T22:59:59.999999-01:00",
+            datetime(9999, 12, 31, 23, 59, 59, 999999, tzinfo=timezone.utc),
+        ),
+    ],
+)
+def test_reset_time_at_year_range_ends(reset_time, expected):
+    obs = parse_antigravity_response(single_bucket_payload(reset_time=reset_time))
+    assert obs.groups[0].windows[0].resets_at == expected
+
+
+@pytest.mark.parametrize("fraction", [0, 1])
+def test_integer_boundary_fractions(fraction):
+    obs = parse_antigravity_response(single_bucket_payload(remaining_fraction=fraction))
+    assert obs.groups[0].windows[0].remaining_percent == fraction * 100.0

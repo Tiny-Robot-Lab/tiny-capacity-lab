@@ -482,3 +482,118 @@ def test_unrelated_unknown_fields_ignored():
     assert obs.status == ObservationStatus.AVAILABLE
     assert len(obs.groups[0].windows) == 2
     assert obs.metadata == {"tier": "Tier", "source": "Source"}
+
+
+HUGE_INTEGERS = [10**400, -(10**400), 10**5000, -(10**5000)]
+HUGE_INTEGER_IDS = ["over-float", "negative-over-float", "over-limit", "negative-over-limit"]
+
+
+def _valid_muse_payload() -> dict:
+    return {
+        "schemaVersion": 1,
+        "allowance": {
+            "asOfMs": 1000,
+            "window": {"usedPercent": 10, "resetsAtMs": 2000},
+            "weekly": {"usedPercent": 20, "resetsAtMs": 3000},
+        },
+    }
+
+
+@pytest.mark.parametrize("literal", ["1" * 5000, "-" + "1" * 5000], ids=["pos", "neg"])
+@pytest.mark.parametrize("as_bytes", [False, True], ids=["str", "bytes"])
+def test_json_integer_over_digit_limit_raises_parse_error(literal, as_bytes):
+    raw: str | bytes = '{"schemaVersion": ' + literal + "}"
+    if as_bytes:
+        raw = raw.encode("utf-8")
+    with pytest.raises(MuseParseError) as exc_info:
+        parse_muse_response(raw)
+    assert type(exc_info.value) is MuseParseError
+    assert type(exc_info.value.__cause__) is ValueError
+
+
+@pytest.mark.parametrize("window_key", ["window", "weekly"])
+@pytest.mark.parametrize("huge_val", HUGE_INTEGERS, ids=HUGE_INTEGER_IDS)
+def test_huge_used_percent_raises_value_error(window_key, huge_val):
+    payload = _valid_muse_payload()
+    payload["allowance"][window_key]["usedPercent"] = huge_val
+    with pytest.raises(MuseValueError, match="a huge integer") as exc_info:
+        parse_muse_response(payload)
+    assert type(exc_info.value) is MuseValueError
+
+
+@pytest.mark.parametrize(
+    "field_target,field_name",
+    [
+        ("asOfMs", "allowance.asOfMs"),
+        ("window", "allowance.window.resetsAtMs"),
+        ("weekly", "allowance.weekly.resetsAtMs"),
+    ],
+)
+@pytest.mark.parametrize("huge_val", HUGE_INTEGERS, ids=HUGE_INTEGER_IDS)
+def test_huge_epoch_ms_raises_value_error(field_target, field_name, huge_val):
+    payload = _valid_muse_payload()
+    if field_target == "asOfMs":
+        payload["allowance"]["asOfMs"] = huge_val
+    else:
+        payload["allowance"][field_target]["resetsAtMs"] = huge_val
+
+    with pytest.raises(MuseValueError, match="a huge integer") as exc_info:
+        parse_muse_response(payload)
+    assert type(exc_info.value) is MuseValueError
+    if huge_val > 0:
+        expected_prefix = (
+            f"Malformed or out-of-range epoch millisecond timestamp in '{field_name}'"
+        )
+        assert expected_prefix in str(exc_info.value)
+        assert exc_info.value.__cause__ is not None
+
+
+@pytest.mark.parametrize("huge_val", HUGE_INTEGERS, ids=HUGE_INTEGER_IDS)
+def test_huge_schema_version_raises_schema_error(huge_val):
+    payload = _valid_muse_payload()
+    payload["schemaVersion"] = huge_val
+    with pytest.raises(MuseSchemaError, match="a huge integer") as exc_info:
+        parse_muse_response(payload)
+    assert type(exc_info.value) is MuseSchemaError
+
+
+@pytest.mark.parametrize("meta_key", ["tier", "source"])
+@pytest.mark.parametrize(
+    "invalid_val,expected_type_name",
+    [
+        (10**400, "int"),
+        (-(10**400), "int"),
+        (10**5000, "int"),
+        (-(10**5000), "int"),
+        ([10**5000], "list"),
+    ],
+    ids=["over-float", "negative-over-float", "over-limit", "negative-over-limit", "list"],
+)
+def test_huge_metadata_value_raises_schema_error(meta_key, invalid_val, expected_type_name):
+    payload = _valid_muse_payload()
+    payload["allowance"][meta_key] = invalid_val
+    with pytest.raises(
+        MuseSchemaError,
+        match=f"Field 'allowance.{meta_key}' must be a non-empty string, got {expected_type_name}",
+    ) as exc_info:
+        parse_muse_response(payload)
+    assert type(exc_info.value) is MuseSchemaError
+
+
+@pytest.mark.parametrize("pct", [0, 100, 0.0, 100.0])
+def test_valid_boundary_percentages_and_epoch_zero(pct):
+    payload = {
+        "schemaVersion": 1,
+        "allowance": {
+            "asOfMs": 0,
+            "window": {"usedPercent": pct, "resetsAtMs": 0},
+            "weekly": {"usedPercent": pct, "resetsAtMs": 0},
+        },
+    }
+    obs = parse_muse_response(payload)
+    epoch_zero = datetime.fromtimestamp(0, tz=timezone.utc)
+    assert obs.provider_observed_at == epoch_zero
+    for window in obs.groups[0].windows:
+        assert window.used_percent == float(pct)
+        assert window.remaining_percent == 100.0 - float(pct)
+        assert window.resets_at == epoch_zero
