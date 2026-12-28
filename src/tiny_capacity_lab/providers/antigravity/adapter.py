@@ -25,6 +25,13 @@ from tiny_capacity_lab.providers.antigravity.errors import (
 EXPECTED_COMMAND_NAME = "usage"
 
 
+def _describe_number(value: int | float) -> str:
+    """Format a number for an error message without hitting the int-to-str digit limit."""
+    if isinstance(value, int) and value.bit_length() > 64:
+        return "a huge integer"
+    return str(value)
+
+
 def _derive_group_id_from_name(name: str) -> str:
     cleaned = "".join(c.lower() if c.isalnum() else "-" for c in name)
     parts = [p for p in cleaned.split("-") if p]
@@ -60,6 +67,12 @@ def parse_antigravity_response(
             data = json.loads(payload)
         except json.JSONDecodeError as exc:
             raise AntigravityParseError(f"Malformed JSON payload: {exc}") from exc
+        except UnicodeDecodeError:
+            # A ValueError subclass; undecodable bytes are deliberately not converted here.
+            raise
+        except ValueError as exc:
+            # An integer literal longer than the interpreter's int-to-str digit limit.
+            raise AntigravityParseError(f"Unparseable JSON payload: {exc}") from exc
     elif isinstance(payload, Mapping):
         data = payload
     else:
@@ -231,7 +244,8 @@ def parse_antigravity_response(
                     f"Bucket 'remaining_fraction' must be numeric, got {type(rem_frac).__name__} "
                     f"in group '{group_name}'"
                 )
-            if math.isnan(rem_frac) or math.isinf(rem_frac):
+            # Only floats can be NaN or infinite; math.isnan() overflows on huge ints
+            if isinstance(rem_frac, float) and (math.isnan(rem_frac) or math.isinf(rem_frac)):
                 raise AntigravityValueError(
                     f"Bucket 'remaining_fraction' must be a finite number, got {rem_frac} "
                     f"in group '{group_name}'"
@@ -239,7 +253,7 @@ def parse_antigravity_response(
             if not (0.0 <= rem_frac <= 1.0):
                 raise AntigravityValueError(
                     f"Bucket 'remaining_fraction' must be between 0 and 1 inclusive, "
-                    f"got {rem_frac} in group '{group_name}'"
+                    f"got {_describe_number(rem_frac)} in group '{group_name}'"
                 )
 
             rem_float = float(rem_frac)
@@ -267,12 +281,18 @@ def parse_antigravity_response(
                     raise AntigravityValueError(
                         f"reset_time must be timezone-aware, got naive: {raw_reset_time!r}"
                     )
-                norm_resets_at = parsed_reset.astimezone(timezone.utc)
+                try:
+                    norm_resets_at = parsed_reset.astimezone(timezone.utc)
+                except OverflowError as exc:
+                    raise AntigravityValueError(
+                        f"reset_time is out of range after UTC conversion: {raw_reset_time!r}"
+                    ) from exc
 
             raw_id = raw_bucket.get("id")
             if raw_id is not None and (not isinstance(raw_id, str) or not raw_id.strip()):
                 raise AntigravitySchemaError(
-                    f"Bucket 'id' must be a non-empty string or null, got {raw_id!r}"
+                    "Bucket 'id' must be a non-empty string or null, "
+                    f"got {repr(raw_id) if isinstance(raw_id, str) else type(raw_id).__name__}"
                 )
 
             provider_value = ProviderWindowValue(
