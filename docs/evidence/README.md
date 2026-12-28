@@ -43,6 +43,13 @@ The formal software observation contract is maintained separately at:
 
 `../contracts/CAPACITY-OBSERVATION-v1.md`
 
+## Experiment 0005 evidence
+
+`EXPERIMENT-0005-step1-verification.md`
+
+Verification record for the Step 1 handoff contract and ledger. It uses synthetic data
+only.
+
 ## Evidence rule
 
 Evidence documents record observations and research findings. They do not
